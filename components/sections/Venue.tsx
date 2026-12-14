@@ -15,7 +15,7 @@ export default function Venue() {
       <div className="scrim" />
       <div className="wrap wrap--center">
         <div className="sec-head">
-          <p className="eyebrow reveal">Where</p>
+          <Html className="eyebrow reveal" html={v.eyebrow} />
           <Html as="h2" className="h2 reveal" html={v.heading} />
           <Rule />
           <Html className="lead reveal" html={v.text} />
@@ -24,7 +24,7 @@ export default function Venue() {
           <Html className="venue-card__name" html={v.name} />
           <Html className="venue-card__addr" html={v.address} />
           <a className="btn btn--ghost" href={v.mapsLink || "#"} target="_blank" rel="noopener noreferrer">
-            {v.buttonText || "Open in Google Maps"}
+            {v.buttonText}
           </a>
         </div>
       </div>

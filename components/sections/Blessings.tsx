@@ -19,7 +19,7 @@ export default function Blessings() {
     e.preventDefault();
     const text = msg.trim();
     if (!text) {
-      setWarn(b.emptyWarning || "Please write a message first.");
+      setWarn(b.emptyWarning);
       inputRef.current?.focus();
       return;
     }
@@ -35,7 +35,7 @@ export default function Blessings() {
       <div className="scrim" />
       <div className="wrap wrap--center">
         <div className="sec-head">
-          <p className="eyebrow reveal">A Word From You</p>
+          <Html className="eyebrow reveal" html={b.eyebrow} />
           <Html as="h2" className="h2 reveal" html={b.heading} />
           <Rule />
           <Html className="lead reveal" html={b.text} />
@@ -43,7 +43,7 @@ export default function Blessings() {
 
         <form className="blessing reveal" noValidate onSubmit={submit}>
           <label className="blessing__label" htmlFor="blessingInput">
-            {b.placeholder ? "Your blessing" : "Your message"}
+            {b.heading}
           </label>
           <textarea
             ref={inputRef}
@@ -59,7 +59,7 @@ export default function Blessings() {
           <p className={`blessing__note${warn ? " is-warn" : ""}`} role="status" aria-live="polite">
             {warn}
           </p>
-          <button className="btn" type="submit">{b.buttonText || "Send Blessing"}</button>
+          <button className="btn" type="submit">{b.buttonText}</button>
         </form>
       </div>
     </section>

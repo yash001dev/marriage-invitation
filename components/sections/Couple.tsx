@@ -55,7 +55,7 @@ export default function Couple() {
       <div className="scrim" />
       <div className="wrap wrap--center">
         <div className="sec-head">
-          <p className="eyebrow reveal">Our Story</p>
+          <Html className="eyebrow reveal" html={m.eyebrow} />
           <Html as="h2" className="h2 reveal" html={m.heading} />
           <Rule />
           <Html className="lead reveal" html={m.text} />
@@ -80,7 +80,7 @@ export default function Couple() {
             ))}
             <div className="monogram reveal" aria-hidden="true">
               <span>M</span>
-              <i>&amp;</i>
+              <i>{"♥\uFE0E"}</i>
               <span>R</span>
             </div>
           </div>

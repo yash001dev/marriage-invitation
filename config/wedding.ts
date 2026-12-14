@@ -8,8 +8,8 @@
    "/assets/images/background.jpg" is the file  public/assets/images/background.jpg
 
    • To add a line break inside any text, type:  <br>
-   • Gujarati text goes inside  <span class="gu">…</span>  so it gets the
-     Gujarati typeface.
+   • Gujarati and English can both be typed directly; each gets its own
+     typeface automatically.
    • Leave any line as ""  and it disappears from the page completely.
    ========================================================================= */
 
@@ -28,13 +28,15 @@ export type WeddingEvent = {
   width?: number;
   height?: number;
   title: string;
-  /** the event's name in Gujarati, shown on the lettered card */
-  gu?: string;
+  /** small line above the title on the card */
+  tagline?: string;
   text?: string;
   date?: string;
   /** Vikram Samvat tithi */
   tithi?: string;
-  time?: string;
+  programme?: { name: string; time: string; place?: string }[];
+  /** optional heading above the venue, instead of "Venue" */
+  venueLabel?: string;
   venue?: string;
   dressCode?: string;
   colour?: string;
@@ -47,24 +49,23 @@ export type Family = {
   note?: string;
 };
 
-const GU = (s: string) => `<span class="gu">${s}</span>`;
-
 export const wedding = {
   /* 1. THE BASICS */
   couple: {
-    groomName: "Manan",
-    brideName: "Ritva",
-    separator: "&",
-    hashtag: `#Man${GU("ની")}Rit`, // set to "" to hide it everywhere
-    weddingDate: "Tuesday, 26 January 2027",
-    browserTitle: "Manan & Ritva — Shri Jain Vivah Sanskar",
+    groomName: "ચિ. મનન",
+    brideName: "ચિ. રીત્વા",
+    separator: "♥\uFE0E", // \uFE0E keeps the heart gold instead of a red emoji
+    hashtag: "#ManનીRit", // set to "" to hide it everywhere
+    weddingDate: "મંગળવાર, તા. ૨૬ જાન્યુઆરી, ૨૦૨૭",
+    browserTitle: "ચિ. મનન ♥ ચિ. રીત્વા — શ્રી જૈન વિવાહ સંસ્કાર",
+    description: "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર આપનું હાર્દિક સ્વાગત કરે છે.",
   },
 
   /* 2. OPENING SCREEN */
   opening: {
     backgroundImage: "/assets/images/background.jpg",
-    eyebrow: "You Are Invited",
-    subLine: `${GU("॥ શ્રી જૈન વિવાહ સંસ્કાર ॥")}<br>to the Jain wedding celebration of`,
+    eyebrow: "॥ શ્રી જૈન વિવાહ સંસ્કાર ॥",
+    subLine: "આત્મીય સ્નેહી સ્વજનશ્રી,",
     // Kept empty so the scratch card's date stays a surprise.
     dateLine: "",
     buttonText: "Open Invitation",
@@ -83,47 +84,46 @@ export const wedding = {
   hero: {
     backgroundVideo: "/assets/videos/hero-background.mp4",
     posterImage: "/assets/images/background.jpg",
-    eyebrow: GU(
+    eyebrow:
       "॥ શ્રી ગણેશાય નમઃ ॥ &nbsp; ॥ શ્રી ગૌતમ સ્વામીને નમઃ ॥<br>" +
-        "॥ શ્રી આદિનાથાય નમઃ ॥ &nbsp; ॥ કુળદેવી શ્રી અંબે માતાને નમઃ ॥"
-    ),
+      "॥ શ્રી આદિનાથાય નમઃ ॥<br>॥ કુળદેવી શ્રી અંબે માતાને નમઃ ॥",
     heading: "",
-    subheading: "With the blessings of our elders, we invite you to the Jain Vivah Sanskar of",
+    subheading: "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર<br>આપનું હાર્દિક સ્વાગત કરે છે.",
     buttonText: "Scroll",
   },
 
   /* 5. SCRATCH CARD */
   scratch: {
     backgroundImage: "/assets/images/background.jpg",
-    heading: "A special surprise awaits you.",
+    eyebrow: "॥ મંગલ દિન ॥",
+    heading: "Save the Date",
     text: "Scratch the card to reveal our wedding date.",
-    revealSmallText: "Save the Date",
-    revealBigText: "26 January 2027",
-    revealSubText: "Tuesday  ·  Pihu Baug Banquet, Ahmedabad",
+    revealSmallText: "॥ મંગલ દિન ॥",
+    revealBigText: "૨૬ જાન્યુઆરી, ૨૦૨૭",
+    revealSubText: "મંગળવાર &nbsp;·&nbsp; સંવત ૨૦૮૩ પોષ વદ - ૫",
     coverLabel: "Scratch Here",
   },
 
-  /* 6. MEET THE COUPLE
+  /* 6. THE COUPLE
      Add photos to show picture cards; while the list is empty the section
      shows the two name cards below instead. Portrait photos look best, e.g.
-     { image: "/assets/images/couple/manan.jpg", name: "Manan", caption: "The Groom" } */
+     { image: "/assets/images/couple/manan.jpg", name: "ચિ. મનન" } */
   meetTheCouple: {
     backgroundImage: "/assets/images/background.jpg",
-    heading: "Meet the Couple",
-    text: "Two families, one celebration — Chi. Manan weds Chi. Ritva.",
+    eyebrow: "",
+    heading: "શ્રી જૈન વિવાહ સંસ્કાર",
+    text: "ચિ. મનન ના જૈન વિવાહ સંસ્કાર<br>ચિ. રીત્વા સાથે નિરધાર્યા છે.",
     photos: [] as Photo[],
     people: [
       {
-        side: "The Groom",
-        familyName: `Chi. Manan<br>${GU("ચિ. મનન")}`,
-        parents: "Son of A.Sau. Asmitaben &amp; Shri Hirenbhai Shantilal Sanghvi",
-        note: "Native of Devgam (Amreli), now Ahmedabad",
+        side: "દેવગામ (અમરેલી) નિવાસી, હાલ અમદાવાદ",
+        familyName: "ચિ. મનન",
+        parents: "અ.સૌ. અસ્મિતાબેન તથા<br>શ્રી હિરેનભાઈ શાંતિલાલ સંઘવી<br>ના સુપુત્ર",
       },
       {
-        side: "The Bride",
-        familyName: `Chi. Ritva<br>${GU("ચિ. રીત્વા")}`,
-        parents: "Daughter of A.Sau. Jeminiben &amp; Shri Tejaskumar Subodhchandra Sheth",
-        note: "Native of Kheda, now Ahmedabad",
+        side: "ખેડા નિવાસી, હાલ અમદાવાદ",
+        familyName: "ચિ. રીત્વા",
+        parents: "અ.સૌ. જેમીનીબેન તથા<br>શ્રી તેજસકુમાર સુબોધચંદ્ર શેઠ<br>ની સુપુત્રી",
       },
     ] as Family[],
   },
@@ -133,90 +133,105 @@ export const wedding = {
      into view. Add "image" (and "full") to show artwork on a card's front. */
   celebrations: {
     backgroundImage: "/assets/images/background.jpg",
-    heading: "Mangal Muhurat",
-    text: `${GU("મંગલ મુહૂર્ત")}<br>Three days of joy, colour and blessings — we would love you beside us for every one of them.`,
-    detailsButton: "View {event} Details",
-    backButton: "Back to the Invitation",
+    eyebrow: "શુભ લગ્નોત્સવ",
+    heading: "મંગલ મુહૂર્ત",
+    text: "",
+    detailsButton: "View Details",
+    backButton: "Back",
+    cardEyebrow: "હૃદયસભર નિમંત્રણ",
+    labels: {
+      date: "Date",
+      tithi: "Tithi",
+      programme: "Programme",
+      venue: "Venue",
+      dressCode: "Dress Code",
+    },
     events: [
       {
-        title: "Carnival",
-        gu: "ઉત્સવ-ઉમંગથી ભરપૂર કાર્નિવલ",
-        text: "To double the joy of the wedding — a day of flowers, colour, music, dance and togetherness.",
-        date: "Sunday, 24 January 2027",
-        tithi: "Samvat 2083,<br>Posh Vad 2",
-        time: "Carnival from 9:30 AM<br>Bhavta Bhojan · 12:00 PM &amp; 5:00 PM",
-        venue: "Green Desert Party Plot<br>Ognaj–Vaishnodevi Highway, Ognaj, Ahmedabad",
+        tagline: "ઉત્સવ-ઉમંગથી ભરપૂર",
+        title: "કાર્નિવલ",
+        text:
+          "શુભ લગ્નોત્સવની ખુશીઓને બમણી કરવા ફુલોના રંગ, સંગીત, નૃત્ય અને " +
+          "સ્નેહમિલનની મસ્તી ભરી મહેફીલ",
+        date: "રવિવાર<br>તા. ૨૪ જાન્યુઆરી, ૨૦૨૭",
+        tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૨",
+        programme: [
+          { name: "કાર્નિવલ", time: "સવારે ૯-૩૦ કલાકથી" },
+          { name: "ભાવતા ભોજન", time: "બપોરે ૧૨-૦૦ કલાકે<br>અને સાંજે ૫-૦૦ કલાકે" },
+        ],
+        venue: "<b>ગ્રીન ડેઝર્ટ પાર્ટી પ્લોટ</b><br>ઓગણજ - વૈષ્ણોદેવી હાઈવે ઉપર, ઓગણજ, અમદાવાદ",
         colour: "#B02A78",
       },
       {
-        title: "Mandva Muhurat",
-        gu: "રૂડા માંડવા રોપાશે",
-        text: "The auspicious mandap is raised at our home, followed by lunch together.",
-        date: "Monday, 25 January 2027",
-        tithi: "Samvat 2083,<br>Posh Vad 3",
-        time: "Mandva Ropan · 10:00 AM<br>Swaruchi Bhojan · 12:00 PM",
-        venue: "At our residence<br>A-201, Shukan-4, Opp. Parishram Tower, Near Ankur Char Rasta, Naranpura, Ahmedabad – 380013",
+        title: "રૂડા માંડવા રોપાશે",
+        date: "સોમવાર<br>તા. ૨૫ જાન્યુઆરી, ૨૦૨૭",
+        tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૩",
+        programme: [
+          { name: "રૂડા માંડવા રોપાશે", time: "સવારે ૧૦-૦૦ કલાકે", place: "અમારા નિવાસ સ્થાને" },
+          { name: "સ્વરૂચિ ભોજન", time: "બપોરે ૧૨-૦૦ કલાકે", place: "અમારા નિવાસ સ્થાને" },
+        ],
+        venue:
+          "એ-૨૦૧, શુકન - ૪, પરિશ્રમ ટાવર સામે,<br>અંકુર ચાર રસ્તા પાસે, નારણપુરા,<br>અમદાવાદ - ૩૮૦૦૧૩",
         colour: "#FFC42E",
       },
       {
-        title: "Jain Vivah Sanskar",
-        gu: "શ્રી જૈન વિવાહ સંસ્કાર",
-        text: `Bless the newlyweds to live a life of virtue and devotion to duty.<br>${GU("“સદાચારમય કર્તવ્યનિષ્ઠ જીવન જીવો”")}`,
-        date: "Tuesday, 26 January 2027",
-        tithi: "Samvat 2083,<br>Posh Vad 5",
-        time:
-          "Jaan Prasthan, from our residence · 8:30 AM<br>Var Toran · 10:00 AM<br>" +
-          "Pritibhojan · 12:00 PM<br>Panigrahan Sanskar · 12:39 PM",
-        venue: "Pihu Baug Banquet<br>New Science City Road, Sola, Ahmedabad",
+        tagline: "॥ મંગલ દિન ॥",
+        title: "શ્રી જૈન વિવાહ સંસ્કાર",
+        text:
+          "આ અવસરે નવદંપતિને “સદાચારમય કર્તવ્યનિષ્ઠ જીવન જીવો” એવા મંગલ આશિષ આપવા " +
+          "અને આ અવસરને ઉત્સવમય બનાવવા અમારું હૃદયસભર નિમંત્રણ છે.",
+        date: "મંગળવાર<br>તા. ૨૬ જાન્યુઆરી, ૨૦૨૭",
+        tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૫",
+        programme: [
+          { name: "જાન પ્રસ્થાન", time: "સવારે ૮-૩૦ કલાકે", place: "અમારા નિવાસ સ્થાનેથી" },
+          { name: "વરતોરણ", time: "સવારે ૧૦-૦૦ કલાકે" },
+          { name: "પાણિગ્રહણ સંસ્કાર", time: "બપોરે ૧૨-૩૯ કલાકે" },
+          { name: "પ્રીતિભોજન", time: "બપોરે ૧૨-૦૦ કલાકે" },
+        ],
+        venue: "<b>પીહુ બાગ બેન્કવેટ</b><br>ન્યુ સાયન્સ સિટી રોડ, સોલા, અમદાવાદ",
         colour: "#9E1B32",
       },
     ] as WeddingEvent[],
   },
 
-  /* 8. WITH LOVE (families) */
+  /* 8. FAMILIES */
   withLove: {
     backgroundImage: "/assets/images/background.jpg",
+    eyebrow: "Our Family",
     heading: "With Love",
-    text:
-      "We warmly invite you to bless the newlyweds and make this occasion a celebration. " +
-      "Your presence will add to our joy.<br>" +
-      GU("આ અવસરને ઉત્સવમય બનાવવા અમારું હૃદયસભર નિમંત્રણ છે.<br>આપનું આગમન અમારા આનંદમાં અભિવૃદ્ધિ કરશે."),
+    text: "આપનું આગમન અમારા આનંદમાં અભિવૃદ્ધિ કરશે.",
     families: [
       {
-        side: `Nimantrak · ${GU("નિમંત્રક")}`,
-        familyName: "The Sanghvi Family",
+        side: "॥ નિમંત્રક ॥",
+        familyName: "શ્રી હિરેનભાઈ શાંતિલાલ સંઘવી",
         parents:
-          "Shri Hirenbhai Shantilal Sanghvi<br>" +
-          "Shri Anishaben – Nileshbhai Shantilal Sanghvi<br>" +
-          "Dreemal – Vaibhav Hirenbhai Sanghvi<br>" +
-          "Pooja – Yash Nileshbhai Sanghvi<br>" +
-          "Shri Meenakshiben Shantilal Sanghvi Parivar",
+          "શ્રી અનિશાબેન - નિલેશભાઈ શાંતિલાલ સંઘવી<br>" +
+          "ડ્રીમલ - વૈભવ હિરેનભાઈ સંઘવી<br>" +
+          "પૂજા - યશ નિલેશભાઈ સંઘવી<br>" +
+          "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર",
       },
       {
-        side: `Darshanabhilashi · ${GU("દર્શનાભિલાષી")}`,
-        familyName: "Eager to Welcome You",
+        familyName: "દર્શનાભિલાષી",
         parents:
-          "Shri Bindiyaben – Kiritkumar Chimanlal Doshi<br>" +
-          "Shri Mitiben – Malkeshkumar Shah<br>" +
-          "Shri Nehaben – Umangkumar Shah<br>" +
-          "Shri Saloniben – Kushalkumar Maniyar<br>" +
-          "Shri Charmiben – Dhruvinkumar Solanki",
+          "શ્રી બિંદિયાબેન - કિરીટકુમાર ચીમનલાલ દોશી<br>" +
+          "શ્રી મિતિબેન - મલ્કેશકુમાર શાહ<br>" +
+          "શ્રી નેહાબેન - ઉમંગકુમાર શાહ<br>" +
+          "શ્રી સલોનીબેન - કુશલકુમાર મણિયાર<br>" +
+          "શ્રી ચાર્મીબેન - ધ્રુવિનકુમાર સોલંકી",
       },
       {
-        side: `A Little Call · ${GU("ટહુકો")}`,
-        familyName: "From the Little Ones",
+        familyName: "ટહુકો",
         parents:
-          "“Do come to our Kaku’s wedding!” — darling little <b>Mishka</b><br>" +
-          "“Do come to our Mamu’s wedding!” — <b>Namya, Jinay, Shashwat &amp; Shloka</b>",
-        note: GU("અવસર છે આનંદનો, પ્રસંગ છે મિલનનો,<br>આપ સૌ આવશો તો રંગ આવશે અમારા ઉત્સવનો"),
+          "અવસર છે આનંદનો, પ્રસંગ છે મિલનનો,<br>આપ સૌ આવશો તો રંગ આવશે અમારા ઉત્સવનો,<br><br>" +
+          "અમારા કાકુ ના લગ્નમાં જરૂર જરૂરથી આવજો...<br><b>વ્હાલી નાનકડી - મિશ્કા</b><br><br>" +
+          "અમારા મામુ ના લગ્નમાં જરૂર જરૂરથી આવજો...<br><b>નમ્યા - જીનય - શાશ્વત - શ્લોકા</b>",
       },
       {
-        side: `Our Residence · ${GU("નિવાસ સ્થાન")}`,
-        familyName: "Shri Hirenbhai Shantilal Sanghvi",
+        familyName: "નિવાસ સ્થાન",
         parents:
-          "A-201, Shukan-4, Opp. Parishram Tower,<br>" +
-          "Near Ankur Char Rasta, Naranpura,<br>Ahmedabad – 380013",
-        note: "Mo. 95865 80833",
+          "એ-૨૦૧, શુકન - ૪,<br>પરિશ્રમ ટાવર સામે, અંકુર ચાર રસ્તા પાસે,<br>" +
+          "નારણપુરા, અમદાવાદ - ૩૮૦૦૧૩<br>" +
+          '<a href="tel:+919586580833">મો. ૯૫૮૬૫ ૮૦૮૩૩</a>',
       },
     ] as Family[],
   },
@@ -225,10 +240,11 @@ export const wedding = {
   venue: {
     backgroundImage: "/assets/images/background.jpg",
     backgroundVideo: "", // optional video instead of the image
-    heading: "Venue",
-    text: "The wedding ceremony and Pritibhojan, Tuesday 26 January 2027.",
-    name: "Pihu Baug Banquet",
-    address: "New Science City Road, Sola,<br>Ahmedabad, Gujarat",
+    eyebrow: "Venue",
+    heading: "અવસરનું આંગણું",
+    text: "",
+    name: "પીહુ બાગ બેન્કવેટ",
+    address: "ન્યુ સાયન્સ સિટી રોડ, સોલા, અમદાવાદ",
     buttonText: "Open in Google Maps",
     mapsLink: "https://www.google.com/maps/search/?api=1&query=Pihu+Baug+Banquet+Science+City+Road+Sola+Ahmedabad",
   },
@@ -239,9 +255,10 @@ export const wedding = {
   blessings: {
     enabled: true,
     backgroundImage: "/assets/images/background.jpg",
+    eyebrow: "",
     heading: "Send Your Blessings",
-    text: "Write us a note — your wishes mean the world to us.",
-    placeholder: "Type your blessing for Manan & Ritva…",
+    text: "Write a note for the newlyweds.",
+    placeholder: "Type your blessing…",
     buttonText: "Send Blessing",
     whatsappNumber: "919586580833",
     messagePrefix: "Blessings for Manan & Ritva —",
@@ -251,10 +268,8 @@ export const wedding = {
   /* 10. FOOTER */
   footer: {
     backgroundImage: "/assets/images/background.jpg",
-    closingLine: `We look forward to celebrating with you.<br>${GU(
-      "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર<br>આપનું હાર્દિક સ્વાગત કરે છે."
-    )}`,
-    signOff: "With love — Shri Meenakshiben Shantilal Sanghvi Parivar",
+    closingLine: "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર<br>આપનું હાર્દિક સ્વાગત કરે છે.",
+    signOff: "",
   },
 
   /* 11. BACKGROUND MUSIC — startAt skips the first seconds, and loops return there */

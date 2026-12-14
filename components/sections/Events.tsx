@@ -34,16 +34,21 @@ function EventCard({
   const colour = rgbOf(ev.colour);
   const rows = (
     [
-      ["Date", ev.date],
-      ["Tithi", ev.tithi],
-      ["Programme", ev.time],
-      ["Venue", ev.venue],
-      ["Dress Code", ev.dressCode],
+      [e.labels.date, ev.date, false],
+      [e.labels.tithi, ev.tithi, false],
+      [ev.venueLabel || e.labels.venue, ev.venue, true],
+      [e.labels.dressCode, ev.dressCode, true],
     ] as const
   ).filter(([, v]) => v);
+  const row = ([k, v, wide]: (typeof rows)[number]) => (
+    <div key={k} className={wide ? "is-wide" : undefined}>
+      <dt>{k}</dt>
+      <dd dangerouslySetInnerHTML={{ __html: v as string }} />
+    </div>
+  );
   const label = flipped
-    ? e.backButton || "Back to the Invitation"
-    : (e.detailsButton || "View {event} Details").replace("{event}", ev.title || "");
+    ? e.backButton
+    : e.detailsButton.replace("{event}", ev.title || "");
 
   return (
     <article
@@ -61,13 +66,13 @@ function EventCard({
               className="ecard__media"
               type="button"
               tabIndex={flipped ? -1 : 0}
-              aria-label={`View the full ${ev.title} invitation`}
+              aria-label={ev.title}
               onClick={() => onOpen(ev.full || ev.image || "")}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={ev.image}
-                alt={`${ev.title} invitation card`}
+                alt={ev.title}
                 width={ev.width}
                 height={ev.height}
                 loading="lazy"
@@ -78,9 +83,9 @@ function EventCard({
             /* no artwork — a lettered card in the invitation's own words */
             <div className="ecard__card">
               <span className="ecard__card-lotus" aria-hidden="true">&#10045;</span>
+              <Html className="ecard__card-tagline" html={ev.tagline} />
+              <Html as="h3" className="ecard__card-title" html={ev.title} />
               <Html className="ecard__card-day" html={ev.date} />
-              <Html className="ecard__card-gu gu" html={ev.gu} />
-              <Html as="h4" className="ecard__card-title" html={ev.title} />
               <Html className="ecard__card-tithi" html={ev.tithi} />
               <span className="ecard__card-lotus" aria-hidden="true">&#10045;</span>
             </div>
@@ -89,25 +94,35 @@ function EventCard({
         <div className="ecard__face ecard__face--back" aria-hidden={!flipped}>
           <Corners />
           <div className="ecard__back">
-            <p className="ecard__back-eyebrow">You are invited to our</p>
+            <Html className="ecard__back-eyebrow" html={e.cardEyebrow} />
             <Html as="h4" className="ecard__back-title" html={ev.title} />
             <div className="ecard__back-rule"><i /><span>&#10022;</span><i /></div>
             {rows.length ? (
               <dl className="ecard__meta">
-                {rows.map(([k, v]) => (
-                  <div key={k} className={k === "Programme" || k === "Venue" ? "is-wide" : undefined}>
-                    <dt>{k}</dt>
-                    <dd dangerouslySetInnerHTML={{ __html: v as string }} />
+                {rows.filter(([, , wide]) => !wide).map(row)}
+                {ev.programme?.length ? (
+                  <div className="is-wide">
+                    <dt>{e.labels.programme}</dt>
+                    <dd className="prog">
+                      {ev.programme.map((item, i) => (
+                        <div className="prog__item" key={i}>
+                          <Html className="prog__name" html={item.name} />
+                          <Html className="prog__time" html={item.time} />
+                          <Html className="prog__place" html={item.place} />
+                        </div>
+                      ))}
+                    </dd>
                   </div>
-                ))}
+                ) : null}
+                {rows.filter(([, , wide]) => wide).map(row)}
               </dl>
             ) : null}
-            <Html className="ecard__back-note" html={ev.text} />
           </div>
         </div>
       </div>
       <div className="ecard__body">
-        <Html as="h3" className="ecard__title" html={ev.title} />
+        {/* the lettered front already carries the title */}
+        {ev.image ? <Html as="h3" className="ecard__title" html={ev.title} /> : null}
         <Html className="ecard__text" html={ev.text} />
         <button
           className="btn btn--flip ecard__toggle"
@@ -182,7 +197,7 @@ export default function Events({
       <div className="tint" ref={tintRef} aria-hidden="true" />
       <div className="wrap wrap--center">
         <div className="sec-head">
-          <p className="eyebrow reveal">The Celebrations</p>
+          <Html className="eyebrow reveal" html={e.eyebrow} />
           <Html as="h2" className="h2 reveal" html={e.heading} />
           <Rule />
           <Html className="lead reveal" html={e.text} />

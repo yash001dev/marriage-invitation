@@ -10,7 +10,7 @@ export default function Family() {
       <div className="scrim" />
       <div className="wrap wrap--center">
         <div className="sec-head">
-          <p className="eyebrow reveal">Our Families</p>
+          <Html className="eyebrow reveal" html={f.eyebrow} />
           <Html as="h2" className="h2 reveal" html={f.heading} />
           <Rule />
           <Html className="lead reveal" html={f.text} />

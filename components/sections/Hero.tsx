@@ -35,8 +35,8 @@ export default function Hero({
       </div>
 
       {/* a gold thread with a drop travelling down it, and chevrons beneath */}
-      <button className="scroller reveal" type="button" aria-label="Scroll down" onClick={onScrollDown}>
-        <span className="scroller__label">{h.buttonText || "Scroll"}</span>
+      <button className="scroller reveal" type="button" aria-label={h.buttonText} onClick={onScrollDown}>
+        <span className="scroller__label">{h.buttonText }</span>
         <span className="scroller__line" aria-hidden="true"><i /></span>
         <span className="scroller__chevs" aria-hidden="true"><b /><b /></span>
       </button>

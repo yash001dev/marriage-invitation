@@ -59,9 +59,10 @@ export default function Scratch() {
       ctx.fillStyle = "rgba(74,38,14,.82)";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      const size = Math.max(11, Math.min(16, w * 0.038));
-      ctx.font = `600 ${size}px "Cinzel", Georgia, serif`;
-      ctx.fillText(label.toUpperCase().split("").join(" "), w / 2, h / 2 + Math.min(46, h * 0.19));
+      const size = Math.max(18, Math.min(24, w * 0.06));
+      ctx.font = `600 ${size}px "Cinzel", "Rasa", Georgia, serif`;
+      // drawn whole: spacing the letters out would break Gujarati conjuncts
+      ctx.fillText(label, w / 2, h / 2 + Math.min(46, h * 0.19));
     };
 
     const pointFrom = (e: MouseEvent | TouchEvent) => {
@@ -133,7 +134,7 @@ export default function Scratch() {
     const ro = new ResizeObserver(() => paintCover());
     ro.observe(card);
     paintCover();
-    // repaint after the web font arrives so the label uses Cinzel
+    // repaint after the web font arrives so the label uses it
     document.fonts?.ready.then(paintCover);
 
     return () => {
@@ -155,7 +156,7 @@ export default function Scratch() {
       <div className="scrim" />
       <div className="wrap wrap--center">
         <div className="sec-head">
-          <p className="eyebrow reveal">A Little Secret</p>
+          <Html className="eyebrow reveal" html={s.eyebrow} />
           <Html as="h2" className="h2 reveal" html={s.heading} />
           <Rule />
           <Html className="lead reveal" html={s.text} />
@@ -172,7 +173,7 @@ export default function Scratch() {
             className="card-scratch__cover"
             tabIndex={0}
             role="button"
-            aria-label="Scratch to reveal the wedding date"
+            aria-label={s.text}
           />
           <div className="card-scratch__hint"><span /></div>
         </div>
