@@ -5,7 +5,7 @@ import { wedding, type Photo } from "@/config/wedding";
 import { bgStyle } from "@/lib/utils";
 import Html, { Rule } from "../Html";
 
-/* a monogram placeholder for photos that have not been added yet */
+/* a monogram placeholder for photos whose file is missing */
 function Placeholder({ name }: { name: string }) {
   const initial = (name || "").trim().charAt(0) || "❀";
   return (
@@ -48,6 +48,7 @@ function PhotoCard({ p, index }: { p: Photo; index: number }) {
 
 export default function Couple() {
   const m = wedding.meetTheCouple;
+  const photos = m.photos.filter((p) => p.image);
   return (
     <section className="sec" id="couple">
       <div className="bgmedia bgimg" style={bgStyle(m.backgroundImage)} />
@@ -59,11 +60,31 @@ export default function Couple() {
           <Rule />
           <Html className="lead reveal" html={m.text} />
         </div>
-        <div className="grid-couple">
-          {m.photos.map((p, i) => (
-            <PhotoCard key={i} p={p} index={i} />
-          ))}
-        </div>
+
+        {photos.length ? (
+          <div className="grid-couple">
+            {photos.map((p, i) => (
+              <PhotoCard key={i} p={p} index={i} />
+            ))}
+          </div>
+        ) : (
+          /* no photos yet — the groom and bride as name cards, joined by a monogram */
+          <div className="couple-names">
+            {m.people.map((person, i) => (
+              <div className={`fcard fcard--person reveal reveal--${i % 2 ? "right" : "left"}`} key={i}>
+                <Html className="fcard__side" html={person.side} />
+                <Html className="fcard__name" html={person.familyName} />
+                <Html className="fcard__parents" html={person.parents} />
+                <Html className="fcard__note" html={person.note} />
+              </div>
+            ))}
+            <div className="monogram reveal" aria-hidden="true">
+              <span>M</span>
+              <i>&amp;</i>
+              <span>R</span>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

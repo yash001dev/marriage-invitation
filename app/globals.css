@@ -1188,3 +1188,116 @@ figure,dl,dd{ margin:0; }
 }
 
 :focus-visible{ outline:2px solid var(--light-gold); outline-offset:3px; }
+
+/* ===================================== MANAN & RITVA ADDITIONS ======== */
+
+/* Gujarati lines use Rasa; they must not inherit the Latin tracking/caps */
+.gu{
+  font-family:"Rasa", "Noto Serif Gujarati", var(--font-body);
+  letter-spacing:normal;
+  text-transform:none;
+  font-style:normal;
+  font-weight:500;
+}
+.eyebrow .gu{ font-size:1.45em; line-height:1.9; color:#f6e7bd; }
+.gate__sub .gu{ font-size:1.12em; color:var(--light-gold); }
+.lead .gu{ font-size:1.2em; color:var(--light-gold); }
+.fcard__side .gu{ font-size:1.35em; }
+.fcard__name .gu{ font-size:.92em; font-weight:600; }
+.fcard__note .gu{ font-size:1.18em; line-height:1.7; color:rgba(253,246,236,.78); }
+.lead--foot .gu{ display:inline-block; margin-top:14px; font-size:1.1em; line-height:1.7; }
+#events.is-light .lead .gu{ color:#7a3a12; }
+
+/* family cards carry several lines of names */
+.fcard__parents{ line-height:1.75; }
+.fcard__parents b{ color:var(--light-gold); font-weight:600; }
+
+/* ---- Meet the Couple, before any photos are added ---- */
+.couple-names{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:clamp(18px,4.4vw,30px);
+  margin-top:clamp(30px,7vw,46px);
+}
+@media (min-width:760px){
+  .couple-names{ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; }
+  .couple-names > :nth-child(1){ order:1; }
+  .couple-names > .monogram{ order:2; padding-inline:clamp(10px,2vw,24px); }
+  .couple-names > :nth-child(2){ order:3; }
+}
+.fcard--person .fcard__name{ font-size:clamp(24px,6vw,34px); }
+.monogram{
+  display:flex; align-items:baseline; justify-content:center; gap:.12em;
+  font-family:var(--font-display);
+  font-size:clamp(44px,11vw,72px);
+  line-height:1;
+  color:var(--light-gold);
+  text-shadow:0 3px 30px rgba(0,0,0,.6);
+}
+.monogram i{
+  font-family:var(--font-body); font-style:italic;
+  font-size:.5em; color:var(--gold);
+}
+
+/* ---- celebration cards ---- */
+/* Both faces share one grid cell, so the card is as tall as whichever face
+   needs more room — long programmes on the back never get cut off. */
+.ecard__flip{ display:grid; }
+.ecard__face{ grid-area:1 / 1; }
+.ecard__face--back{ position:relative; inset:auto; }
+
+/* the lettered front, used when an event has no artwork */
+.ecard__card{
+  position:relative;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:clamp(8px,2vw,12px);
+  min-height:clamp(380px,92vw,520px);
+  padding:clamp(34px,8vw,56px) clamp(18px,5vw,36px);
+  text-align:center;
+  border-radius:2px;
+  background:
+    radial-gradient(90% 60% at 50% 40%, rgba(232,207,139,.12), transparent 70%),
+    linear-gradient(165deg, #2a1420 0%, #1a0f1c 55%, #120b16 100%);
+  box-shadow:0 0 0 1px rgba(232,207,139,.28);
+}
+.ecard__card-lotus{ font-size:26px; color:var(--gold); line-height:1; }
+.ecard__card-day{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:clamp(10px,2.6vw,12px);
+  letter-spacing:.3em; text-transform:uppercase;
+  color:rgba(232,207,139,.85);
+}
+.ecard__card-gu{
+  margin:0;
+  font-size:clamp(26px,6.6vw,38px);
+  line-height:1.45;
+  color:var(--light-gold);
+}
+.ecard__card-title{
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(20px,5vw,28px);
+  letter-spacing:.06em;
+  color:#fff;
+}
+.ecard__card-tithi{
+  margin:0;
+  font-style:italic;
+  font-size:clamp(13.5px,3.5vw,16px);
+  color:rgba(253,246,236,.75);
+}
+
+/* the back's programme list reads better full width */
+.ecard__meta div.is-wide{ grid-column:1 / -1; border-right:0 !important; }
+/* the lettered front fills the whole mat, however tall the back makes it */
+.ecard__face--front{ display:flex; flex-direction:column; }
+.ecard__face--front > .ecard__card,
+.ecard__face--front > .ecard__media{ flex:1; }
+
+/* the Gujarati syllable inside #ManનીRit, sized to sit level with the capitals */
+.tag .gu, .gate__tag .gu{ font-size:1.5em; line-height:1; margin:0 .22em 0 .06em; }
+/* the Gujarati blessing under an event's description */
+.ecard__text .gu, #events p .gu{ font-size:1.2em; line-height:1.8; }

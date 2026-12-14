@@ -35,7 +35,8 @@ function EventCard({
   const rows = (
     [
       ["Date", ev.date],
-      ["Time", ev.time],
+      ["Tithi", ev.tithi],
+      ["Programme", ev.time],
       ["Venue", ev.venue],
       ["Dress Code", ev.dressCode],
     ] as const
@@ -61,7 +62,7 @@ function EventCard({
               type="button"
               tabIndex={flipped ? -1 : 0}
               aria-label={`View the full ${ev.title} invitation`}
-              onClick={() => onOpen(ev.full || ev.image)}
+              onClick={() => onOpen(ev.full || ev.image || "")}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -73,7 +74,17 @@ function EventCard({
                 decoding="async"
               />
             </button>
-          ) : null}
+          ) : (
+            /* no artwork — a lettered card in the invitation's own words */
+            <div className="ecard__card">
+              <span className="ecard__card-lotus" aria-hidden="true">&#10045;</span>
+              <Html className="ecard__card-day" html={ev.date} />
+              <Html className="ecard__card-gu gu" html={ev.gu} />
+              <Html as="h4" className="ecard__card-title" html={ev.title} />
+              <Html className="ecard__card-tithi" html={ev.tithi} />
+              <span className="ecard__card-lotus" aria-hidden="true">&#10045;</span>
+            </div>
+          )}
         </div>
         <div className="ecard__face ecard__face--back" aria-hidden={!flipped}>
           <Corners />
@@ -84,7 +95,7 @@ function EventCard({
             {rows.length ? (
               <dl className="ecard__meta">
                 {rows.map(([k, v]) => (
-                  <div key={k}>
+                  <div key={k} className={k === "Programme" || k === "Venue" ? "is-wide" : undefined}>
                     <dt>{k}</dt>
                     <dd dangerouslySetInnerHTML={{ __html: v as string }} />
                   </div>
