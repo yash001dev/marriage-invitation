@@ -62,13 +62,15 @@ export default function Couple() {
         </div>
 
         {photos.length ? (
-          <div className="grid-couple">
+          <div className={`grid-couple${photos.length === 1 ? " grid-couple--single" : ""}`}>
             {photos.map((p, i) => (
               <PhotoCard key={i} p={p} index={i} />
             ))}
           </div>
-        ) : (
-          /* no photos yet — the groom and bride as name cards, joined by a monogram */
+        ) : null}
+
+        {/* the groom and bride as name cards, joined by a monogram */}
+        {m.people.length ? (
           <div className="couple-names">
             {m.people.map((person, i) => (
               <div className={`fcard fcard--person reveal reveal--${i % 2 ? "right" : "left"}`} key={i}>
@@ -84,7 +86,7 @@ export default function Couple() {
               <span>R</span>
             </div>
           </div>
-        )}
+        ) : null}
       </div>
     </section>
   );

@@ -105,15 +105,21 @@ export const wedding = {
   },
 
   /* 6. THE COUPLE
-     Add photos to show picture cards; while the list is empty the section
-     shows the two name cards below instead. Portrait photos look best, e.g.
-     { image: "/assets/images/couple/manan.jpg", name: "ચિ. મનન" } */
+     Photos appear above the two name cards; leave the list empty to show the
+     name cards alone. Portrait photos look best. */
   meetTheCouple: {
     backgroundImage: "/assets/images/background.jpg",
     eyebrow: "",
     heading: "શ્રી જૈન વિવાહ સંસ્કાર",
     text: "ચિ. મનન ના જૈન વિવાહ સંસ્કાર<br>ચિ. રીત્વા સાથે નિરધાર્યા છે.",
-    photos: [] as Photo[],
+    photos: [
+      {
+        image: "/assets/images/couple/manan-ritva.jpg",
+        width: 1066,
+        height: 1600,
+        name: "ચિ. મનન ♥\uFE0E ચિ. રીત્વા",
+      },
+    ] as Photo[],
     people: [
       {
         side: "દેવગામ (અમરેલી) નિવાસી, હાલ અમદાવાદ",
@@ -158,6 +164,7 @@ export const wedding = {
         programme: [
           { name: "કાર્નિવલ", time: "સવારે ૯-૩૦ કલાકથી" },
           { name: "ભાવતા ભોજન", time: "બપોરે ૧૨-૦૦ કલાકે<br>અને સાંજે ૫-૦૦ કલાકે" },
+          { name: "राग & रास", time: "રાત્રે ૮-૦૦ કલાકે" },
         ],
         venue: "<b>ગ્રીન ડેઝર્ટ પાર્ટી પ્લોટ</b><br>ઓગણજ - વૈષ્ણોદેવી હાઈવે ઉપર, ઓગણજ, અમદાવાદ",
         colour: "#B02A78",

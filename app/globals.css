@@ -18,9 +18,9 @@
 
   /* Rasa = Gujarati: the Latin faces have no Gujarati letters, so it takes over.
      Cinzel  = engraved Roman capitals. Lora = warm, readable serif. */
-  --font-body   : "Lora", "Rasa", "Noto Serif Gujarati", Georgia, serif;
-  --font-display: "Cinzel", "Rasa", "Noto Serif Gujarati", Georgia, serif;
-  --font-script : "Cinzel", "Rasa", "Noto Serif Gujarati", Georgia, serif;
+  --font-body   : "Lora", "Rasa", "Noto Serif Gujarati", "Noto Serif Devanagari", Georgia, serif;
+  --font-display: "Cinzel", "Rasa", "Noto Serif Gujarati", "Noto Serif Devanagari", Georgia, serif;
+  --font-script : "Cinzel", "Rasa", "Noto Serif Gujarati", "Noto Serif Devanagari", Georgia, serif;
 
   --panel-top: rgba(24,21,38,.66);
   --panel-bot: rgba(13,12,24,.82);
@@ -1196,7 +1196,11 @@ figure,dl,dd{ margin:0; }
 .fcard__parents{ line-height:1.75; }
 .fcard__parents b{ color:var(--light-gold); font-weight:600; }
 
-/* ---- Meet the Couple, before any photos are added ---- */
+/* ---- Meet the Couple: one photo sits centred and upright ---- */
+.grid-couple--single .pcard{ align-self:center; }
+.grid-couple--single .pcard .pcard__media{ transform:none; }
+
+/* ---- Meet the Couple: name cards ---- */
 .couple-names{
   position:relative;
   display:grid;
@@ -1330,6 +1334,7 @@ body :is(p,h1,h2,h3,h4,b,i,span,a,dt,dd,button,textarea,label),
 /* programme, two to a row like the printed card */
 .prog{ display:grid; grid-template-columns:1fr 1fr; gap:16px 10px; }
 .ecard__meta .prog .prog__item{ padding:0; border:0; }
+.prog__item:last-child:nth-child(odd){ grid-column:1 / -1; } /* an odd one out sits centred */
 .prog p{ margin:0; }
 .prog__name{ font-size:1.1em; font-weight:600; color:var(--light-gold); }
 .prog__place{ font-size:.92em; color:rgba(253,246,236,.75); }
