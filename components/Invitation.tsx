@@ -14,6 +14,7 @@ import Blessings from "./sections/Blessings";
 import Footer from "./sections/Footer";
 import Petals from "./Petals";
 import Lightbox from "./Lightbox";
+import GateLogo from "./GateLogo";
 
 export default function Invitation() {
   const { couple: c, opening: o, introVideo: iv, music: m } = wedding;
@@ -202,6 +203,7 @@ export default function Invitation() {
         <div className="gate__veil" />
         <div className="gate__inner">
           <div className="orn orn--top" aria-hidden="true" />
+          {o.showLogo && c.logo ? <GateLogo /> : null}
           <Html className="gate__eyebrow" html={o.eyebrow} />
           <Html className="gate__sub" html={o.subLine} />
           <h1 className="gate__names">

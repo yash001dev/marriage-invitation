@@ -1,5 +1,5 @@
 import { wedding } from "@/config/wedding";
-import { bgStyle } from "@/lib/utils";
+import Backdrop from "../Backdrop";
 import Html, { Rule } from "../Html";
 
 export default function Venue() {
@@ -10,7 +10,7 @@ export default function Venue() {
       {v.backgroundVideo ? (
         <video className="bgmedia" src={v.backgroundVideo} autoPlay muted loop playsInline />
       ) : (
-        <div className="bgmedia bgimg" style={bgStyle(v.backgroundImage)} />
+        <Backdrop image={v.backgroundImage} art={v.backgroundArt} />
       )}
       <div className="scrim" />
       <div className="wrap wrap--center">

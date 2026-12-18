@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { wedding } from "@/config/wedding";
-import { bgStyle } from "@/lib/utils";
+import Backdrop from "../Backdrop";
 import Html, { Rule } from "../Html";
 
 /** Gold-foil scratch card that hides the wedding date. */
@@ -152,7 +152,7 @@ export default function Scratch() {
 
   return (
     <section className="sec" id="scratch">
-      <div className="bgmedia bgimg" style={bgStyle(s.backgroundImage)} />
+      <Backdrop image={s.backgroundImage} art={s.backgroundArt} />
       <div className="scrim" />
       <div className="wrap wrap--center">
         <div className="sec-head">

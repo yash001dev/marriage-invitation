@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { wedding, type WeddingEvent } from "@/config/wedding";
 import { bgStyle, onScrollFrame, rgbOf } from "@/lib/utils";
 import Html, { Rule } from "../Html";
@@ -53,7 +53,8 @@ function EventCard({
   return (
     <article
       ref={cardRef}
-      className={`ecard reveal reveal--${side}`}
+      className={`ecard reveal reveal--${side}${ev.backdrop ? " ecard--art" : ""}${ev.theme ? ` ecard--${ev.theme}` : ""}`}
+      style={ev.backdrop ? ({ "--art-img": `url("${ev.backdrop}")` } as CSSProperties) : undefined}
       data-side={side}
       data-colour={colour ?? undefined}
     >
@@ -80,14 +81,25 @@ function EventCard({
               />
             </button>
           ) : (
-            /* no artwork — a lettered card in the invitation's own words */
-            <div className="ecard__card">
-              <span className="ecard__card-lotus" aria-hidden="true">&#10045;</span>
-              <Html className="ecard__card-tagline" html={ev.tagline} />
-              <Html as="h3" className="ecard__card-title" html={ev.title} />
-              <Html className="ecard__card-day" html={ev.date} />
-              <Html className="ecard__card-tithi" html={ev.tithi} />
-              <span className="ecard__card-lotus" aria-hidden="true">&#10045;</span>
+            /* no artwork — a lettered card in the invitation's own words,
+               written over the backdrop picture when the event has one */
+            <div
+              className={`ecard__card${ev.backdrop ? " ecard__card--art" : ""}`}
+              style={ev.backdrop ? { backgroundImage: `url("${ev.backdrop}")` } : undefined}
+            >
+              <div className="ecard__card-words">
+                <span className="ecard__card-lotus" aria-hidden="true">&#10045;</span>
+                <Html className="ecard__card-tagline" html={ev.tagline} />
+                <Html as="h3" className="ecard__card-title" html={ev.title} />
+                {ev.backdrop ? (
+                  <span className="ecard__card-orn" aria-hidden="true"><i />&#10047;<i /></span>
+                ) : null}
+                <Html className="ecard__card-day" html={ev.date} />
+                <Html className="ecard__card-tithi" html={ev.tithi} />
+                {ev.backdrop ? null : (
+                  <span className="ecard__card-lotus" aria-hidden="true">&#10045;</span>
+                )}
+              </div>
             </div>
           )}
         </div>

@@ -70,6 +70,7 @@ figure,dl,dd{ margin:0; }
   display:flex; align-items:center; justify-content:center;
   min-height:100svh;
   overflow:hidden;
+  overflow:clip; /* unlike hidden, clip lets the backgrounds stay pinned (sticky) */
   isolation:isolate;
 }
 
@@ -84,6 +85,7 @@ figure,dl,dd{ margin:0; }
    scrolls past, so they stay sharp and give a soft parallax reveal. */
 .bgimg{
   overflow:hidden;
+  overflow:clip; /* clip, unlike hidden, keeps the sticky ::before pinned */
   background-size:0 0;
 }
 .bgimg::before{
@@ -1347,3 +1349,386 @@ body :is(p,h1,h2,h3,h4,b,i,span,a,dt,dd,button,textarea,label),
 .btn--flip{ font-size:clamp(12.5px,3.3vw,14px); }
 .scroller__label{ font-size:clamp(13px,3.6vw,16px); }
 .ecard__meta dt{ font-size:clamp(11.5px,3vw,13px); }
+
+/* ---- #ManનીRit logo ---- */
+/* the maroon monogram needs a little light behind it on the dark screens */
+.foot-logo{
+  display:block;
+  margin-inline:auto;
+  height:auto;
+  filter:drop-shadow(0 0 22px rgba(253,246,236,.22)) drop-shadow(0 10px 30px rgba(0,0,0,.55));
+}
+.gate__logo{
+  position:relative;
+  width:min(clamp(150px,46vw,250px), 26svh); /* short screens keep the button in view */
+  aspect-ratio:600/820;
+  margin:0 auto clamp(8px,2.4vw,16px);
+  filter:drop-shadow(0 0 22px rgba(253,246,236,.22)) drop-shadow(0 10px 30px rgba(0,0,0,.55));
+}
+.gate__logo > img,
+.gate__logo > video{ position:absolute; inset:0; width:100%; height:100%; }
+/* the animation plays over the still logo, which is shown once it ends */
+.gate__logo > img{ opacity:0; }
+.gate__logo.is-still > img{ opacity:1; }
+.gate__logo.is-still > video{ display:none; }
+.gate__logo.is-fallback > img{ animation:logo-in 1.4s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes logo-in{ from{ opacity:0; transform:translateY(14px) scale(.96); } to{ opacity:1; transform:none; } }
+.foot-logo{ width:clamp(150px,38vw,220px); margin-bottom:clamp(14px,3vw,24px); }
+
+
+/* ============================================= ARTWORK-BACKED CARDS ===
+   An event with a "backdrop" has its words written over that picture, and its
+   "theme" (ecard--carnival, ecard--mandap…) sets colours taken from the
+   picture, plus where the empty space for the words is (--art-top/bottom). */
+.ecard__card-words{ display:contents; }
+
+.ecard--carnival{
+  --art-title-1:#8a1046;   /* deep end of the title gradient */
+  --art-title-2:#c2185b;
+  --art-shine:#f29b12;     /* the colour that sweeps across the title */
+  --art-accent:#3f6e22;    /* tagline, labels */
+  --art-orn:#e2457a;       /* the little flower in the divider */
+  --art-line:#3f6e22;
+  --art-lotus:#f29b12;
+  --art-ink:#6b3f1d;       /* date and tithi */
+  --art-ink-rgb:107,63,29;
+  --art-frame-rgb:194,24,91;
+  --art-paper:#fff8ef;
+  --art-top:15%;  --art-bottom:41%;
+}
+/* the mandap muhurat: marigold strings, a cloudy sky and a brass Ganesh */
+.ecard--mandap{
+  --art-title-1:#8e1c12;
+  --art-title-2:#c2410c;
+  --art-shine:#f5a623;
+  --art-accent:#b36b00;
+  --art-orn:#e8890c;
+  --art-line:#c8962e;
+  --art-lotus:#e8890c;
+  --art-ink:#5a3414;
+  --art-ink-rgb:90,52,20;
+  --art-frame-rgb:214,128,14;
+  --art-paper:#fffaf0;
+  --art-top:16.5%; --art-bottom:51.5%;
+}
+/* shaam shaandaar: a cream scalloped arch between a palm and a dome,
+   sage leaves, pink blossoms and a dancing couple */
+.ecard--shaam{
+  --art-title-1:#173f2b;
+  --art-title-2:#2f6b3c;
+  --art-shine:#c9a063;
+  --art-accent:#7b2a33;
+  --art-orn:#e48aa0;
+  --art-line:#d9a184;
+  --art-lotus:#c9a063;
+  --art-ink:#3e3a2a;
+  --art-ink-rgb:62,58,42;
+  --art-frame-rgb:217,161,132;
+  --art-paper:#f7f0dc;
+  --art-top:19%; --art-bottom:44%;
+}
+/* the arch sits right of centre, so the words do too */
+.ecard--shaam .ecard__card--art .ecard__card-words{ left:31%; right:8%; }
+.ecard--shaam .ecard__card--art .ecard__card-title{ font-size:11cqw; }
+
+/* the wedding: an ivory arch with a faint mandala, the couple on a swing,
+   sage greenery, blush blossoms and gold flecks */
+.ecard--vivah{
+  --art-title-1:#6a1a28;
+  --art-title-2:#9a3a4c;
+  --art-shine:#c9a063;
+  --art-accent:#5f7350;
+  --art-orn:#d98ca0;
+  --art-line:#b08d57;
+  --art-lotus:#b08d57;
+  --art-ink:#4a3426;
+  --art-ink-rgb:74,52,38;
+  --art-frame-rgb:176,141,87;
+  --art-paper:#f6f1ec;
+  --art-top:12%; --art-bottom:36%;
+}
+/* inside the arch, clear of the blossom branches */
+.ecard--vivah .ecard__card--art .ecard__card-words{ left:14%; right:14%; }
+.ecard--vivah .ecard__card--art .ecard__card-title{ font-size:10.5cqw; }
+.ecard--mandap .ecard__card-lotus{ display:none; } /* the garlands already crown it */
+.ecard--mandap .ecard__card--art .ecard__card-title{ font-size:11cqw; }
+
+/* the mat around the artwork: paper, with a frame in the picture's colour */
+.ecard--art .ecard__face{
+  background:linear-gradient(160deg, #fffaf3, var(--art-paper));
+  border-color:rgba(var(--art-frame-rgb),.55);
+}
+.ecard--art .ecard__face::before{ border-color:rgba(var(--art-frame-rgb),.28); }
+.ecard--art .cnr{ border-color:rgb(var(--art-frame-rgb)); }
+
+/* ---- the front ---- */
+.ecard__card--art{
+  container-type:inline-size;
+  min-height:0;
+  aspect-ratio:736 / 1308;
+  padding:0;
+  overflow:hidden;
+  background-color:var(--art-paper, #fffaf0);
+  background-size:0 0; /* the picture is painted by ::before, below */
+  box-shadow:0 0 0 1px rgba(var(--art-frame-rgb, 200,150,46),.3);
+}
+.ecard__card--art::before{
+  content:""; position:absolute; inset:0;
+  background-image:inherit;
+  background-repeat:no-repeat;
+  background-position:center bottom;
+  background-size:cover;
+  transform-origin:50% 80%;
+}
+/* a slow breath of zoom, so the scene feels alive */
+.ecard.is-in .ecard__card--art::before{ animation:art-breathe 9s ease-in-out 1.4s infinite alternate; }
+@keyframes art-breathe{ from{ transform:none; } to{ transform:scale(1.045); } }
+
+/* the words sit in the picture's empty space */
+.ecard__card--art .ecard__card-words{
+  position:absolute;
+  top:var(--art-top, 15%); bottom:var(--art-bottom, 41%); left:9%; right:9%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:1.6cqw;
+  text-align:center;
+}
+.ecard__card--art .ecard__card-lotus{ font-size:6cqw; color:var(--art-lotus); }
+.ecard__card--art .ecard__card-tagline{
+  margin:0;
+  font-size:5.6cqw; line-height:1.4; font-weight:600;
+  color:var(--art-accent);
+}
+.ecard__card--art .ecard__card-title{
+  margin:0;
+  font-size:14cqw; line-height:1.2; font-weight:700;
+  background:linear-gradient(100deg,
+    var(--art-title-1) 0%, var(--art-title-2) 30%, var(--art-shine) 50%,
+    var(--art-title-2) 70%, var(--art-title-1) 100%);
+  background-size:250% 100%;
+  background-position:100% 0;
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(255,255,255,.75));
+}
+.ecard__card-orn{
+  display:flex; align-items:center; justify-content:center; gap:2.4cqw;
+  width:52%;
+  font-size:4.4cqw; line-height:1;
+  color:var(--art-orn);
+}
+.ecard__card-orn i{
+  flex:1; height:1px;
+  background:linear-gradient(90deg, transparent, var(--art-line), transparent);
+}
+.ecard__card--art .ecard__card-day{
+  margin:0;
+  font-size:5.4cqw; line-height:1.45; font-weight:600;
+  color:var(--art-ink);
+  text-shadow:0 1px 6px rgba(255,255,255,.8);
+}
+.ecard__card--art .ecard__card-tithi{
+  margin:0;
+  font-size:4.7cqw; line-height:1.45;
+  color:rgba(var(--art-ink-rgb),.85);
+  text-shadow:0 1px 6px rgba(255,255,255,.8);
+}
+
+/* ---- text animation: each line rises in once the card is on screen,
+   then the title's colours keep slowly sweeping across it ---- */
+.ecard__card--art .ecard__card-words > *{
+  opacity:0;
+  transform:translateY(14px);
+}
+.ecard.is-in .ecard__card--art .ecard__card-words > *{
+  animation:art-rise .9s cubic-bezier(.2,.8,.3,1) both;
+}
+.ecard.is-in .ecard__card--art .ecard__card-lotus{   animation-delay:.55s; }
+.ecard.is-in .ecard__card--art .ecard__card-tagline{ animation-delay:.75s; }
+.ecard.is-in .ecard__card--art .ecard__card-title{
+  animation:
+    art-pop 1.1s cubic-bezier(.2,.9,.25,1.15) .95s both,
+    art-shine 5s ease-in-out 2.2s infinite;
+}
+.ecard.is-in .ecard__card--art .ecard__card-orn{   animation-name:art-grow; animation-delay:1.35s; }
+.ecard.is-in .ecard__card--art .ecard__card-day{   animation-delay:1.5s; }
+.ecard.is-in .ecard__card--art .ecard__card-tithi{ animation-delay:1.65s; }
+@keyframes art-rise{ to{ opacity:1; transform:none; } }
+@keyframes art-pop{
+  0%{ opacity:0; transform:translateY(10px) scale(.82); }
+  100%{ opacity:1; transform:none; }
+}
+@keyframes art-grow{
+  from{ opacity:0; transform:scaleX(.2); }
+  to{ opacity:1; transform:none; }
+}
+@keyframes art-shine{
+  0%{ background-position:100% 0; }
+  50%{ background-position:0% 0; }
+  100%{ background-position:100% 0; }
+}
+
+/* ---- the back: paper with the scene fading up from the bottom ---- */
+/* --art-img is set on the card from the event's backdrop */
+.ecard--art .ecard__face--back{
+  background:
+    linear-gradient(180deg,
+      rgba(255,250,243,.97) 0%, rgba(255,250,243,.93) 55%, rgba(255,250,243,.78) 100%),
+    var(--art-img) center bottom / cover no-repeat,
+    #fffaf3;
+}
+.ecard--art .ecard__back-eyebrow{ color:var(--art-accent); }
+.ecard--art .ecard__back-title{ color:var(--art-title-2); }
+.ecard--art .ecard__back-rule i{
+  background:linear-gradient(90deg, transparent, rgba(var(--art-frame-rgb),.6), transparent);
+}
+.ecard--art .ecard__back-rule span{ color:var(--art-shine); }
+.ecard--art .ecard__meta{ border-top-color:rgba(var(--art-frame-rgb),.28); }
+.ecard--art .ecard__meta div{ border-bottom-color:rgba(var(--art-ink-rgb),.16); }
+.ecard--art .ecard__meta div:nth-child(odd){ border-right-color:rgba(var(--art-ink-rgb),.16); }
+.ecard--art .ecard__meta dt{ color:var(--art-accent); }
+.ecard--art .ecard__meta dd{ color:#3d2412; }
+.ecard--art .ecard__meta dd b{ color:var(--art-title-1); }
+.ecard--art .prog__name{ color:var(--art-title-2); }
+.ecard--art .prog__place{ color:rgba(61,36,18,.75); }
+
+@media (prefers-reduced-motion:reduce){
+  .ecard__card--art .ecard__card-words > *{ opacity:1; transform:none; }
+  .ecard.is-in .ecard__card--art::before{ animation:none; }
+}
+
+
+/* ============================================= ART BACKGROUNDS ========
+   Drawn backgrounds (public/assets/images/art) so each section has its own
+   look. The __pin layer is one screen tall and stays put while the section
+   scrolls past; its two <i> layers carry the moving parts. */
+.bgart{ overflow:hidden; overflow:clip; }
+.bgart__pin{
+  position:sticky; top:0;
+  height:100svh;
+  overflow:hidden;
+}
+.bgart__pin > i{ position:absolute; inset:0; }
+/* the drawn backgrounds are already dark, so their scrim only softens the edges */
+.bgart + .scrim{
+  background:
+    radial-gradient(130% 90% at 50% 45%, rgba(20,10,15,.18) 0%, rgba(20,10,15,.42) 65%, rgba(16,8,12,.78) 100%),
+    linear-gradient(180deg, rgba(16,8,12,.55) 0%, rgba(16,8,12,0) 14%, rgba(16,8,12,0) 86%, rgba(16,8,12,.55) 100%);
+}
+
+/* -- date reveal: a mango-leaf toran with marigold strings, swaying -- */
+.bgart--toran .bgart__pin{
+  background:
+    radial-gradient(70% 50% at 50% 55%, rgba(232,140,40,.22), transparent 70%),
+    linear-gradient(180deg, #3a0f1e 0%, #2a0b18 55%, #1a0810 100%);
+}
+.bgart--toran .bgart__pin > i:first-child{
+  bottom:auto; height:clamp(180px,26vw,300px);
+  background:url("/assets/images/art/toran.svg") center top / auto 100% repeat-x;
+  transform-origin:50% 0;
+  animation:toran-sway 7s ease-in-out infinite alternate;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));
+}
+.bgart--toran .bgart__pin > i:last-child{
+  background:url("/assets/images/art/jaali.svg") 0 0 / 120px;
+  opacity:.07;
+  -webkit-mask-image:radial-gradient(80% 60% at 50% 60%, #000, transparent);
+  mask-image:radial-gradient(80% 60% at 50% 60%, #000, transparent);
+}
+@keyframes toran-sway{ from{ transform:skewX(-1.2deg); } to{ transform:skewX(1.2deg); } }
+/* keep the toran clear of the heading */
+.sec:has(> .bgart--toran){ padding-top:clamp(120px,18vw,210px); }
+
+/* -- couple: a gold jaali lattice with a soft glow behind the photos -- */
+.bgart--jaali .bgart__pin{
+  background:
+    radial-gradient(60% 45% at 50% 45%, rgba(232,207,139,.16), transparent 70%),
+    linear-gradient(170deg, #2b1026 0%, #1f0c1e 50%, #140814 100%);
+}
+.bgart--jaali .bgart__pin > i:first-child{
+  background:url("/assets/images/art/jaali.svg") 0 0 / 96px;
+  opacity:.26;
+  -webkit-mask-image:radial-gradient(110% 80% at 50% 50%, transparent 20%, #000 75%);
+  mask-image:radial-gradient(110% 80% at 50% 50%, transparent 20%, #000 75%);
+}
+.bgart--jaali .bgart__pin > i:last-child{
+  /* a slow band of light passing over the lattice */
+  background:linear-gradient(115deg, transparent 35%, rgba(255,230,170,.10) 50%, transparent 65%);
+  background-size:300% 100%;
+  animation:jaali-sheen 12s ease-in-out infinite;
+}
+@keyframes jaali-sheen{ from{ background-position:100% 0; } to{ background-position:0 0; } }
+
+/* -- family: a large gold mandala turning very slowly -- */
+.bgart--mandala .bgart__pin{
+  background:
+    radial-gradient(55% 45% at 50% 50%, rgba(140,60,110,.35), transparent 75%),
+    linear-gradient(180deg, #1f0d22 0%, #170a1a 100%);
+}
+.bgart--mandala .bgart__pin > i{
+  inset:auto; left:50%; top:50%;
+  width:min(150vmin, 1250px); aspect-ratio:1;
+  margin:calc(min(150vmin, 1250px) / -2) 0 0 calc(min(150vmin, 1250px) / -2);
+  background:url("/assets/images/art/mandala.svg") center / contain no-repeat;
+  opacity:.3;
+  animation:mandala-turn 160s linear infinite;
+}
+.bgart--mandala .bgart__pin > i:last-child{
+  width:min(62vmin, 520px);
+  margin:calc(min(62vmin, 520px) / -2) 0 0 calc(min(62vmin, 520px) / -2);
+  opacity:.16;
+  animation-direction:reverse; animation-duration:110s;
+}
+@keyframes mandala-turn{ to{ transform:rotate(360deg); } }
+
+/* -- venue: a Jain derasar at night, shikhara and dhaja, diyas on its steps -- */
+.bgart--derasar .bgart__pin{
+  background:url("/assets/images/art/derasar.svg") center bottom / cover no-repeat, #0d0b24;
+}
+/* on tall phone screens show the whole temple, not just its doorway */
+@media (max-aspect-ratio:1/1){
+  .bgart--derasar .bgart__pin{ background-size:auto 56%; }
+}
+.bgart--derasar .bgart__pin > i:first-child{
+  bottom:45%;
+  background:
+    radial-gradient(1.4px 1.4px at 12% 20%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 32% 8%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 55% 26%, #fff, transparent),
+    radial-gradient(1.8px 1.8px at 74% 14%, #fff, transparent),
+    radial-gradient(1.3px 1.3px at 88% 34%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 22% 44%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 64% 48%, #fff, transparent);
+  animation:twinkle 4.5s ease-in-out infinite alternate;
+}
+.bgart--derasar .bgart__pin > i:last-child{
+  /* warm glow rising from the lit doorways and diyas */
+  top:auto; height:45%;
+  background:radial-gradient(70% 80% at 50% 100%, rgba(255,170,80,.22), transparent 70%);
+  animation:glow 6s ease-in-out infinite alternate;
+}
+@keyframes twinkle{ from{ opacity:.25; } to{ opacity:1; } }
+@keyframes glow{ from{ opacity:.6; } to{ opacity:1; } }
+
+/* -- wishes: lantern lights rising, a row of flickering diyas below -- */
+.bgart--lights .bgart__pin{
+  background:
+    radial-gradient(80% 50% at 50% 100%, rgba(255,140,40,.20), transparent 70%),
+    linear-gradient(180deg, #170812 0%, #220b18 60%, #2c0f16 100%);
+}
+.bgart--lights .bgart__pin > i:first-child{
+  bottom:-600px;
+  background:url("/assets/images/art/lights.svg") 0 0 / 600px 600px;
+  opacity:.75;
+  animation:lights-rise 60s linear infinite;
+}
+.bgart--lights .bgart__pin > i:last-child{
+  top:auto; height:clamp(80px,14vw,120px);
+  background:url("/assets/images/art/diya.svg") center bottom / auto 100% repeat-x;
+  animation:diya-flicker 2.6s steps(6) infinite alternate;
+}
+@keyframes lights-rise{ to{ transform:translateY(-600px); } }
+@keyframes diya-flicker{ 0%{ opacity:.82; } 40%{ opacity:1; } 70%{ opacity:.9; } 100%{ opacity:1; } }
+
+@media (prefers-reduced-motion:reduce){
+  .bgart__pin > i{ animation:none !important; }
+}

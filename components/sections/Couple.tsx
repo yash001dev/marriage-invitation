@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { wedding, type Photo } from "@/config/wedding";
-import { bgStyle } from "@/lib/utils";
+import Backdrop from "../Backdrop";
 import Html, { Rule } from "../Html";
 
 /* a monogram placeholder for photos whose file is missing */
@@ -51,7 +51,7 @@ export default function Couple() {
   const photos = m.photos.filter((p) => p.image);
   return (
     <section className="sec" id="couple">
-      <div className="bgmedia bgimg" style={bgStyle(m.backgroundImage)} />
+      <Backdrop image={m.backgroundImage} art={m.backgroundArt} />
       <div className="scrim" />
       <div className="wrap wrap--center">
         <div className="sec-head">

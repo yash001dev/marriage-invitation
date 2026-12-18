@@ -10,6 +10,10 @@ export default function Footer() {
       <div className="scrim scrim--deep" />
       <div className="wrap wrap--center">
         <div className="orn orn--top" aria-hidden="true" />
+        {f.showLogo && c.logo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="foot-logo reveal" src={c.logo} alt={c.logoAlt} width={600} height={820} loading="lazy" decoding="async" />
+        ) : null}
         <Html as="h2" className="names names--footer reveal" html={coupleNames()} />
         <Html className="foot-date reveal" html={c.weddingDate} />
         <Rule />

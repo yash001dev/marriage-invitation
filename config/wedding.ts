@@ -27,6 +27,10 @@ export type WeddingEvent = {
   full?: string;
   width?: number;
   height?: number;
+  /** artwork drawn BEHIND the lettered front: the card's words are written over it */
+  backdrop?: string;
+  /** a styling theme for the whole card, e.g. "carnival" (see globals.css) */
+  theme?: string;
   title: string;
   /** small line above the title on the card */
   tagline?: string;
@@ -59,6 +63,10 @@ export const wedding = {
     weddingDate: "મંગળવાર, તા. ૨૬ જાન્યુઆરી, ૨૦૨૭",
     browserTitle: "ચિ. મનન ♥ ચિ. રીત્વા — શ્રી જૈન વિવાહ સંસ્કાર",
     description: "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર આપનું હાર્દિક સ્વાગત કરે છે.",
+    /* the #ManનીRit logo, background removed. Used on the opening screen and
+       in the footer. The full-size PNG is assets/ManniRit-logo-transparent.png */
+    logo: "/assets/images/logo/manani-rit-logo.webp",
+    logoAlt: "#ManનીRit — Manan & Ritva",
   },
 
   /* 2. OPENING SCREEN */
@@ -68,6 +76,14 @@ export const wedding = {
     subLine: "આત્મીય સ્નેહી સ્વજનશ્રી,",
     // Kept empty so the scratch card's date stays a surprise.
     dateLine: "",
+    showLogo: true, // the logo above the names
+    /* The logo builds itself when the page opens, then stays as the still logo.
+       Two copies of the same transparent animation: WebM for Chrome/Android,
+       HEVC .mov for iPhone and Safari. Set both to "" for the still logo only. */
+    logoAnimation: {
+      webm: "/assets/videos/logo-animation.webm",
+      mov: "/assets/videos/logo-animation.mov",
+    },
     buttonText: "Open Invitation",
     hintText: "Best experienced with sound on",
   },
@@ -94,7 +110,9 @@ export const wedding = {
 
   /* 5. SCRATCH CARD */
   scratch: {
-    backgroundImage: "/assets/images/background.jpg",
+    backgroundImage: "",
+    /* drawn artwork instead of a picture: toran, jaali, mandala, derasar or lights */
+    backgroundArt: "toran",
     eyebrow: "॥ મંગલ દિન ॥",
     heading: "Save the Date",
     text: "Scratch the card to reveal our wedding date.",
@@ -108,7 +126,9 @@ export const wedding = {
      Photos appear above the two name cards; leave the list empty to show the
      name cards alone. Portrait photos look best. */
   meetTheCouple: {
-    backgroundImage: "/assets/images/background.jpg",
+    backgroundImage: "",
+    /* drawn artwork instead of a picture: toran, jaali, mandala, derasar or lights */
+    backgroundArt: "jaali",
     eyebrow: "",
     heading: "શ્રી જૈન વિવાહ સંસ્કાર",
     text: "ચિ. મનન ના જૈન વિવાહ સંસ્કાર<br>ચિ. રીત્વા સાથે નિરધાર્યા છે.",
@@ -118,6 +138,12 @@ export const wedding = {
         width: 1066,
         height: 1600,
         name: "ચિ. મનન ♥\uFE0E ચિ. રીત્વા",
+      },
+      {
+        image: "/assets/images/couple/manan.jpg",
+        width: 640,
+        height: 962,
+        name: "ચિ. મનન",
       },
     ] as Photo[],
     people: [
@@ -154,6 +180,8 @@ export const wedding = {
     },
     events: [
       {
+        backdrop: "/assets/images/events/carnival.jpg",
+        theme: "carnival",
         tagline: "ઉત્સવ-ઉમંગથી ભરપૂર",
         title: "કાર્નિવલ",
         text:
@@ -164,12 +192,23 @@ export const wedding = {
         programme: [
           { name: "કાર્નિવલ", time: "સવારે ૯-૩૦ કલાકથી" },
           { name: "ભાવતા ભોજન", time: "બપોરે ૧૨-૦૦ કલાકે<br>અને સાંજે ૫-૦૦ કલાકે" },
-          { name: "राग & रास", time: "રાત્રે ૮-૦૦ કલાકે" },
         ],
         venue: "<b>ગ્રીન ડેઝર્ટ પાર્ટી પ્લોટ</b><br>ઓગણજ - વૈષ્ણોદેવી હાઈવે ઉપર, ઓગણજ, અમદાવાદ",
         colour: "#B02A78",
       },
       {
+        backdrop: "/assets/images/events/shaam.jpg",
+        theme: "shaam",
+        title: "शाम शानदार",
+        date: "રવિવાર<br>તા. ૨૪ જાન્યુઆરી, ૨૦૨૭",
+        tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૨",
+        programme: [{ name: "राग & रास", time: "રાત્રે ૮-૦૦ કલાકે" }],
+        venue: "<b>ગ્રીન ડેઝર્ટ પાર્ટી પ્લોટ</b><br>ઓગણજ - વૈષ્ણોદેવી હાઈવે ઉપર, ઓગણજ, અમદાવાદ",
+        colour: "#1F4D3A",
+      },
+      {
+        backdrop: "/assets/images/events/mandap.jpg",
+        theme: "mandap",
         title: "રૂડા માંડવા રોપાશે",
         date: "સોમવાર<br>તા. ૨૫ જાન્યુઆરી, ૨૦૨૭",
         tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૩",
@@ -182,6 +221,8 @@ export const wedding = {
         colour: "#FFC42E",
       },
       {
+        backdrop: "/assets/images/events/vivah.jpg",
+        theme: "vivah",
         tagline: "॥ મંગલ દિન ॥",
         title: "શ્રી જૈન વિવાહ સંસ્કાર",
         text:
@@ -203,7 +244,9 @@ export const wedding = {
 
   /* 8. FAMILIES */
   withLove: {
-    backgroundImage: "/assets/images/background.jpg",
+    backgroundImage: "",
+    /* drawn artwork instead of a picture: toran, jaali, mandala, derasar or lights */
+    backgroundArt: "mandala",
     eyebrow: "Our Family",
     heading: "With Love",
     text: "આપનું આગમન અમારા આનંદમાં અભિવૃદ્ધિ કરશે.",
@@ -245,7 +288,9 @@ export const wedding = {
 
   /* 9. VENUE — paste your Google Maps share link in mapsLink */
   venue: {
-    backgroundImage: "/assets/images/background.jpg",
+    backgroundImage: "",
+    /* drawn artwork instead of a picture: toran, jaali, mandala, derasar or lights */
+    backgroundArt: "derasar",
     backgroundVideo: "", // optional video instead of the image
     eyebrow: "Venue",
     heading: "અવસરનું આંગણું",
@@ -261,7 +306,9 @@ export const wedding = {
      Currently the number printed on the invitation card. */
   blessings: {
     enabled: true,
-    backgroundImage: "/assets/images/background.jpg",
+    backgroundImage: "",
+    /* drawn artwork instead of a picture: toran, jaali, mandala, derasar or lights */
+    backgroundArt: "lights",
     eyebrow: "",
     heading: "Send Your Blessings",
     text: "Write a note for the newlyweds.",
@@ -277,6 +324,7 @@ export const wedding = {
     backgroundImage: "/assets/images/background.jpg",
     closingLine: "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર<br>આપનું હાર્દિક સ્વાગત કરે છે.",
     signOff: "",
+    showLogo: true,
   },
 
   /* 11. BACKGROUND MUSIC — startAt skips the first seconds, and loops return there */

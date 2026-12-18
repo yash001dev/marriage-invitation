@@ -1,12 +1,12 @@
 import { wedding } from "@/config/wedding";
-import { bgStyle } from "@/lib/utils";
+import Backdrop from "../Backdrop";
 import Html, { Rule } from "../Html";
 
 export default function Family() {
   const f = wedding.withLove;
   return (
     <section className="sec" id="family">
-      <div className="bgmedia bgimg" style={bgStyle(f.backgroundImage)} />
+      <Backdrop image={f.backgroundImage} art={f.backgroundArt} />
       <div className="scrim" />
       <div className="wrap wrap--center">
         <div className="sec-head">

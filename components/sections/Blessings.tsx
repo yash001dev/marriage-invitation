@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { wedding } from "@/config/wedding";
-import { bgStyle } from "@/lib/utils";
+import Backdrop from "../Backdrop";
 import Html, { Rule } from "../Html";
 
 /* Opens WhatsApp with the guest's message already typed out. Nothing is sent
@@ -31,7 +31,7 @@ export default function Blessings() {
 
   return (
     <section className="sec" id="blessings">
-      <div className="bgmedia bgimg" style={bgStyle(b.backgroundImage)} />
+      <Backdrop image={b.backgroundImage} art={b.backgroundArt} />
       <div className="scrim" />
       <div className="wrap wrap--center">
         <div className="sec-head">
