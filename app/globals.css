@@ -1732,3 +1732,10 @@ body :is(p,h1,h2,h3,h4,b,i,span,a,dt,dd,button,textarea,label),
 @media (prefers-reduced-motion:reduce){
   .bgart__pin > i{ animation:none !important; }
 }
+
+/* the "Open in Google Maps" button on the back of a function card */
+.ecard__map{
+  margin-top:clamp(16px,4vw,22px);
+  padding:clamp(10px,2.6vw,13px) clamp(20px,5vw,28px);
+  font-size:clamp(13px,3.4vw,15px) !important;
+}
