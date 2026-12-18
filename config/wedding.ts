@@ -42,6 +42,8 @@ export type WeddingEvent = {
   /** optional heading above the venue, instead of "Venue" */
   venueLabel?: string;
   venue?: string;
+  /** Google Maps link for this function's venue; shows a button on the card's back */
+  mapsLink?: string;
   dressCode?: string;
   colour?: string;
 };
@@ -178,6 +180,7 @@ export const wedding = {
       venue: "Venue",
       dressCode: "Dress Code",
     },
+    mapsButton: "Open in Google Maps",
     events: [
       {
         backdrop: "/assets/images/events/carnival.jpg",
@@ -194,6 +197,7 @@ export const wedding = {
           { name: "ભાવતા ભોજન", time: "બપોરે ૧૨-૦૦ કલાકે<br>અને સાંજે ૫-૦૦ કલાકે" },
         ],
         venue: "<b>ગ્રીન ડેઝર્ટ પાર્ટી પ્લોટ</b><br>ઓગણજ - વૈષ્ણોદેવી હાઈવે ઉપર, ઓગણજ, અમદાવાદ",
+        mapsLink: "https://share.google/8CBi2zIUtQondA2DK",
         colour: "#B02A78",
       },
       {
@@ -204,6 +208,7 @@ export const wedding = {
         tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૨",
         programme: [{ name: "राग & रास", time: "રાત્રે ૮-૦૦ કલાકે" }],
         venue: "<b>ગ્રીન ડેઝર્ટ પાર્ટી પ્લોટ</b><br>ઓગણજ - વૈષ્ણોદેવી હાઈવે ઉપર, ઓગણજ, અમદાવાદ",
+        mapsLink: "https://share.google/8CBi2zIUtQondA2DK",
         colour: "#1F4D3A",
       },
       {
@@ -218,6 +223,7 @@ export const wedding = {
         ],
         venue:
           "એ-૨૦૧, શુકન - ૪, પરિશ્રમ ટાવર સામે,<br>અંકુર ચાર રસ્તા પાસે, નારણપુરા,<br>અમદાવાદ - ૩૮૦૦૧૩",
+        mapsLink: "https://share.google/mHJ4WIpWbqQogmDur",
         colour: "#FFC42E",
       },
       {
@@ -237,6 +243,7 @@ export const wedding = {
           { name: "પ્રીતિભોજન", time: "બપોરે ૧૨-૦૦ કલાકે" },
         ],
         venue: "<b>પીહુ બાગ બેન્કવેટ</b><br>ન્યુ સાયન્સ સિટી રોડ, સોલા, અમદાવાદ",
+        mapsLink: "https://share.google/Liew9Ho2BmiCZbq0n",
         colour: "#9E1B32",
       },
     ] as WeddingEvent[],
@@ -298,7 +305,7 @@ export const wedding = {
     name: "પીહુ બાગ બેન્કવેટ",
     address: "ન્યુ સાયન્સ સિટી રોડ, સોલા, અમદાવાદ",
     buttonText: "Open in Google Maps",
-    mapsLink: "https://www.google.com/maps/search/?api=1&query=Pihu+Baug+Banquet+Science+City+Road+Sola+Ahmedabad",
+    mapsLink: "https://share.google/Liew9Ho2BmiCZbq0n",
   },
 
   /* 9b. SEND BLESSINGS — opens WhatsApp with the guest's message typed out.

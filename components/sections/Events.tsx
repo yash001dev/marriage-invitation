@@ -129,6 +129,17 @@ function EventCard({
                 {rows.filter(([, , wide]) => wide).map(row)}
               </dl>
             ) : null}
+            {ev.mapsLink ? (
+              <a
+                className="btn btn--ghost ecard__map"
+                href={ev.mapsLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={flipped ? 0 : -1}
+              >
+                <span>{e.mapsButton}</span>
+              </a>
+            ) : null}
           </div>
         </div>
       </div>
