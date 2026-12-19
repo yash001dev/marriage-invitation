@@ -203,10 +203,10 @@ export const wedding = {
       {
         backdrop: "/assets/images/events/shaam.jpg",
         theme: "shaam",
-        title: "शाम शानदार",
+        title: "શામ શાનદાર",
         date: "રવિવાર<br>તા. ૨૪ જાન્યુઆરી, ૨૦૨૭",
         tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૨",
-        programme: [{ name: "राग & रास", time: "રાત્રે ૮-૦૦ કલાકે" }],
+        programme: [{ name: "શામ શાનદાર", time: "રાત્રે ૮-૦૦ કલાકે" }],
         venue: "<b>ગ્રીન ડેઝર્ટ પાર્ટી પ્લોટ</b><br>ઓગણજ - વૈષ્ણોદેવી હાઈવે ઉપર, ઓગણજ, અમદાવાદ",
         mapsLink: "https://share.google/8CBi2zIUtQondA2DK",
         colour: "#1F4D3A",
