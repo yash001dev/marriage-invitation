@@ -120,8 +120,10 @@ export const wedding = {
     backgroundVideo: "/assets/videos/hero-background.mp4",
     posterImage: "/assets/images/background.jpg",
     eyebrow:
-      "॥ શ્રી ગણેશાય નમઃ ॥ &nbsp; ॥ શ્રી ગૌતમ સ્વામીને નમઃ ॥<br>" +
-      "॥ શ્રી આદિનાથાય નમઃ ॥<br>॥ કુળદેવી શ્રી અંબે માતાને નમઃ ॥",
+      "॥ શ્રી આદિનાથાય નમઃ ॥<br>" +
+      "॥ શ્રી ગૌતમ સ્વામીને નમઃ ॥<br>" +
+      "॥ શ્રી ગણેશાય નમઃ ॥<br>" +
+      "॥ કુળદેવી શ્રી અંબે માતાને નમઃ ॥",
     heading: "",
     subheading: "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર<br>આપનું હાર્દિક સ્વાગત કરે છે.",
     buttonText: "Scroll",
