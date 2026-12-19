@@ -3,14 +3,39 @@ import type { CSSProperties } from "react";
 import { wedding } from "@/config/wedding";
 import "./globals.css";
 
-const { couple, theme } = wedding;
+const { couple, theme, share } = wedding;
+
+/* the live address: from the config, else NEXT_PUBLIC_SITE_URL. When both are
+   empty, Next.js falls back to Vercel's production address on its own. */
+const siteUrl = share.siteUrl || process.env.NEXT_PUBLIC_SITE_URL || "";
+
+const shareImage = {
+  url: share.image,
+  width: share.imageWidth,
+  height: share.imageHeight,
+  alt: share.imageAlt,
+  type: "image/jpeg",
+};
 
 export const metadata: Metadata = {
+  // the page's own link is only written once the live address is known
+  ...(siteUrl ? { metadataBase: new URL(siteUrl), alternates: { canonical: "/" } } : {}),
   title: couple.browserTitle,
-  description: couple.description,
+  description: share.description || couple.description,
   openGraph: {
-    title: couple.browserTitle,
-    description: couple.description,
+    type: "website",
+    ...(siteUrl ? { url: "/" } : {}),
+    locale: "gu_IN",
+    siteName: share.siteName,
+    title: share.title,
+    description: share.description,
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: share.title,
+    description: share.description,
+    images: [shareImage],
   },
 };
 

@@ -71,6 +71,23 @@ export const wedding = {
     logoAlt: "#ManનીRit — Manan & Ritva",
   },
 
+  /* 1b. LINK PREVIEW — what WhatsApp, Instagram, Facebook etc. show when the
+     link is shared. siteUrl: the live address of the site, e.g.
+     "https://manan-ritva.vercel.app". Left empty, Vercel's own address is used.
+     image: 1200×630, under 300 KB. */
+  share: {
+    siteUrl: "",
+    title: "ચિ. મનન ♥ ચિ. રીત્વા — શ્રી જૈન વિવાહ સંસ્કાર",
+    description:
+      "આપ સૌને અમારા શુભ લગ્નોત્સવમાં પધારવા ભાવભર્યું આમંત્રણ · " +
+      "૨૪ – ૨૬ જાન્યુઆરી, ૨૦૨૭ · અમદાવાદ",
+    image: "/assets/images/share/whatsapp-preview.jpg",
+    imageWidth: 1200,
+    imageHeight: 630,
+    imageAlt: "Manan & Ritva — Jain wedding invitation, 24–26 January 2027, Ahmedabad",
+    siteName: "#ManનીRit",
+  },
+
   /* 2. OPENING SCREEN */
   opening: {
     backgroundImage: "/assets/images/background.jpg",
