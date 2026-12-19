@@ -139,13 +139,19 @@ export const wedding = {
         image: "/assets/images/couple/manan-ritva.jpg",
         width: 1066,
         height: 1600,
-        name: "ચિ. મનન ♥\uFE0E ચિ. રીત્વા",
+        name: "Two hearts, one story",
       },
       {
-        image: "/assets/images/couple/manan.jpg",
-        width: 640,
-        height: 962,
-        name: "ચિ. મનન",
+        image: "/assets/images/couple/couple-2.jpg",
+        width: 1066,
+        height: 1600,
+        name: "Hand in hand, always",
+      },
+      {
+        image: "/assets/images/couple/couple-3.jpg",
+        width: 853,
+        height: 1280,
+        name: "Better together ✨",
       },
     ] as Photo[],
     people: [
@@ -194,7 +200,7 @@ export const wedding = {
         tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૨",
         programme: [
           { name: "કાર્નિવલ", time: "સવારે ૯-૩૦ કલાકથી" },
-          { name: "ભાવતા ભોજન", time: "બપોરે ૧૨-૦૦ કલાકે<br>અને સાંજે ૫-૦૦ કલાકે" },
+          { name: "ભાવતા ભોજન", time: "બપોરે ૧૨-૦૦ કલાકે<br>ચોવિહારની વ્યવસ્થા રાખેલ છે." },
         ],
         venue: "<b>ગ્રીન ડેઝર્ટ પાર્ટી પ્લોટ</b><br>ઓગણજ - વૈષ્ણોદેવી હાઈવે ઉપર, ઓગણજ, અમદાવાદ",
         mapsLink: "https://share.google/8CBi2zIUtQondA2DK",
@@ -263,18 +269,18 @@ export const wedding = {
         familyName: "શ્રી હિરેનભાઈ શાંતિલાલ સંઘવી",
         parents:
           "શ્રી અનિશાબેન - નિલેશભાઈ શાંતિલાલ સંઘવી<br>" +
-          "ડ્રીમલ - વૈભવ હિરેનભાઈ સંઘવી<br>" +
-          "ડૉ. પૂજા - યશ નિલેશભાઈ સંઘવી<br>" +
+          "અ.સૌ. ડ્રીમલ - વૈભવ હિરેનભાઈ સંઘવી<br>" +
+          "અ.સૌ. ડૉ. પૂજા - યશ નિલેશભાઈ સંઘવી<br>" +
           "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર",
       },
       {
         familyName: "દર્શનાભિલાષી",
         parents:
-          "શ્રી બિંદિયાબેન - કિરીટકુમાર ચીમનલાલ દોશી<br>" +
-          "શ્રી મિતિબેન - મલ્કેશકુમાર શાહ<br>" +
-          "શ્રી નેહાબેન - ઉમંગકુમાર શાહ<br>" +
-          "શ્રી સલોનીબેન - કુશલકુમાર મણિયાર<br>" +
-          "શ્રી ચાર્મીબેન - ધ્રુવિનકુમાર સોલંકી",
+          "અ.સૌ. બિંદિયાબેન - કિરીટકુમાર ચીમનલાલ દોશી<br>" +
+          "અ.સૌ. મિતિબેન - મલ્કેશકુમાર શાહ<br>" +
+          "અ.સૌ. નેહાબેન - ઉમંગકુમાર શાહ<br>" +
+          "અ.સૌ. સલોનીબેન - કુશલકુમાર મણિયાર<br>" +
+          "અ.સૌ. ચાર્મીબેન - ધ્રુવિનકુમાર સોલંકી",
       },
       {
         familyName: "ટહુકો",
@@ -330,7 +336,7 @@ export const wedding = {
   footer: {
     backgroundImage: "/assets/images/background.jpg",
     closingLine: "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર<br>આપનું હાર્દિક સ્વાગત કરે છે.",
-    signOff: "",
+    signOff: "No flowers, no gifts<br>only blessings",
     showLogo: true,
   },
 

@@ -1,6 +1,7 @@
 import { wedding } from "@/config/wedding";
 import { bgStyle, coupleNames } from "@/lib/utils";
 import Html, { Rule } from "../Html";
+import BlessingNote from "../BlessingNote";
 
 export default function Footer() {
   const f = wedding.footer, c = wedding.couple;
@@ -18,7 +19,7 @@ export default function Footer() {
         <Html className="foot-date reveal" html={c.weddingDate} />
         <Rule />
         <Html className="lead lead--foot reveal" html={f.closingLine} />
-        <Html className="foot-sign reveal" html={f.signOff} />
+        {f.signOff ? <BlessingNote html={f.signOff} /> : null}
         <Html className="tag reveal" html={c.hashtag} />
         <div className="orn orn--bottom" aria-hidden="true" />
       </div>

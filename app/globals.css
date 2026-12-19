@@ -1069,6 +1069,73 @@ figure,dl,dd{ margin:0; }
   font-size:clamp(17px,4.4vw,22px);
   color:var(--light-gold);
 }
+/* highlighted note: a framed gold banner with a slow glow and shine */
+.foot-sign:not(:empty){
+  position:relative;
+  display:inline-block;
+  margin:clamp(26px,6vw,40px) auto 0;
+  padding:clamp(14px,3.6vw,20px) clamp(26px,7vw,48px);
+  max-width:min(92%,560px);
+  font-family:var(--font-display);
+  font-style:normal; font-weight:600;
+  font-size:clamp(15px,4.2vw,21px);
+  letter-spacing:.08em; line-height:1.5;
+  color:#fff6dc;
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(255,240,200,.28) 50%, transparent 70%) -200% 0/200% 100% no-repeat,
+    linear-gradient(180deg, rgba(142,27,71,.78), rgba(90,14,44,.82));
+  border:1.5px solid var(--gold);
+  border-radius:14px;
+  box-shadow:
+    0 0 0 5px rgba(201,162,39,.16),
+    inset 0 0 0 1px rgba(255,236,180,.25),
+    0 10px 34px rgba(0,0,0,.35);
+  text-shadow:0 1px 8px rgba(0,0,0,.35);
+  animation:sign-glow 3.6s ease-in-out infinite, sign-shine 5s ease-in-out 1s infinite;
+}
+.foot-sign:not(:empty)::before,
+.foot-sign:not(:empty)::after{
+  content:"\273F";
+  position:absolute; top:50%;
+  translate:0 -50%;
+  font-size:.95em; color:var(--gold);
+}
+.foot-sign:not(:empty)::before{ left:clamp(8px,2.4vw,16px); }
+.foot-sign:not(:empty)::after { right:clamp(8px,2.4vw,16px); }
+@keyframes sign-glow{
+  0%,100%{ box-shadow:0 0 0 5px rgba(201,162,39,.16), inset 0 0 0 1px rgba(255,236,180,.25), 0 10px 34px rgba(0,0,0,.35); }
+  50%    { box-shadow:0 0 0 7px rgba(201,162,39,.30), inset 0 0 0 1px rgba(255,236,180,.4), 0 0 34px rgba(232,207,139,.45); }
+}
+@keyframes sign-shine{
+  0%  { background-position:-200% 0, 0 0; }
+  60%,100%{ background-position:200% 0, 0 0; }
+}
+@media (prefers-reduced-motion:reduce){ .foot-sign:not(:empty){ animation:none; } }
+
+/* the note is a button: tapping it sends out love hearts */
+button.foot-sign{
+  appearance:none; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:scale .15s ease;
+}
+button.foot-sign:active{ scale:.96; }
+button.foot-sign:focus-visible{ outline:2px solid var(--light-gold); outline-offset:6px; }
+
+.love-burst{ position:fixed; inset:0; pointer-events:none; z-index:90; overflow:hidden; }
+.love-burst span{
+  position:absolute;
+  font-size:clamp(20px,5.5vw,30px);
+  line-height:1;
+  translate:-50% -50%;
+  opacity:0;
+  animation:love-fly 1.6s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes love-fly{
+  0%  { opacity:0; transform:translate(0,0) scale(.3) rotate(0); }
+  15% { opacity:1; }
+  70% { opacity:1; }
+  100%{ opacity:0; transform:translate(var(--dx),var(--dy)) scale(var(--s)) rotate(var(--r)); }
+}
 
 /* ============================================== MUSIC TOGGLE ========== */
 
