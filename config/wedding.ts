@@ -64,7 +64,8 @@ export const wedding = {
     hashtag: "#ManનીRit", // set to "" to hide it everywhere
     weddingDate: "મંગળવાર, તા. ૨૬ જાન્યુઆરી, ૨૦૨૭",
     browserTitle: "ચિ. મનન ♥ ચિ. રીત્વા — શ્રી જૈન વિવાહ સંસ્કાર",
-    description: "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર આપનું હાર્દિક સ્વાગત કરે છે.",
+    description:
+      "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર આપનું હાર્દિક સ્વાગત કરે છે.",
     /* the #ManનીRit logo, background removed. Used on the opening screen and
        in the footer. The full-size PNG is assets/ManniRit-logo-transparent.png */
     logo: "/assets/images/logo/manani-rit-logo.webp",
@@ -76,7 +77,7 @@ export const wedding = {
      "https://manan-ritva.vercel.app". Left empty, Vercel's own address is used.
      image: 1200×630, under 300 KB. */
   share: {
-    siteUrl: "",
+    siteUrl: "https://sanghavi-family-invitation.vercel.app",
     title: "ચિ. મનન ♥ ચિ. રીત્વા — શ્રી જૈન વિવાહ સંસ્કાર",
     description:
       "આપ સૌને અમારા શુભ લગ્નોત્સવમાં પધારવા ભાવભર્યું આમંત્રણ · " +
@@ -84,7 +85,8 @@ export const wedding = {
     image: "/assets/images/share/whatsapp-preview.jpg",
     imageWidth: 1200,
     imageHeight: 630,
-    imageAlt: "Manan & Ritva — Jain wedding invitation, 24–26 January 2027, Ahmedabad",
+    imageAlt:
+      "Manan & Ritva — Jain wedding invitation, 24–26 January 2027, Ahmedabad",
     siteName: "#ManનીRit",
   },
 
@@ -125,7 +127,8 @@ export const wedding = {
       "॥ શ્રી ગણેશાય નમઃ ॥<br>" +
       "॥ કુળદેવી શ્રી અંબે માતાને નમઃ ॥",
     heading: "",
-    subheading: "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર<br>આપનું હાર્દિક સ્વાગત કરે છે.",
+    subheading:
+      "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર<br>આપનું હાર્દિક સ્વાગત કરે છે.",
     buttonText: "Scroll",
   },
 
@@ -177,12 +180,14 @@ export const wedding = {
       {
         side: "દેવગામ (અમરેલી) નિવાસી, હાલ અમદાવાદ",
         familyName: "ચિ. મનન",
-        parents: "અ.સૌ. અસ્મિતાબેન તથા<br>શ્રી હિરેનભાઈ શાંતિલાલ સંઘવી<br>ના સુપુત્ર",
+        parents:
+          "અ.સૌ. અસ્મિતાબેન તથા<br>શ્રી હિરેનભાઈ શાંતિલાલ સંઘવી<br>ના સુપુત્ર",
       },
       {
         side: "ખેડા નિવાસી, હાલ અમદાવાદ",
         familyName: "ચિ. રીત્વા",
-        parents: "અ.સૌ. જેમીનીબેન તથા<br>શ્રી તેજસકુમાર સુબોધચંદ્ર શેઠ<br>ની સુપુત્રી",
+        parents:
+          "અ.સૌ. જેમીનીબેન તથા<br>શ્રી તેજસકુમાર સુબોધચંદ્ર શેઠ<br>ની સુપુત્રી",
       },
     ] as Family[],
   },
@@ -219,9 +224,13 @@ export const wedding = {
         tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૨",
         programme: [
           { name: "કાર્નિવલ", time: "સવારે ૯-૩૦ કલાકથી" },
-          { name: "ભાવતા ભોજન", time: "બપોરે ૧૨-૦૦ કલાકે<br>સાંજે ૪-૦૦ થી ૬-૦૦ કલાકે" },
+          {
+            name: "ભાવતા ભોજન",
+            time: "બપોરે ૧૨-૦૦ કલાકે<br>સાંજે ૪-૦૦ થી ૬-૦૦ કલાકે",
+          },
         ],
-        venue: "<b>ગ્રીન ડેઝર્ટ પાર્ટી પ્લોટ</b><br>ઓગણજ - વૈષ્ણોદેવી હાઈવે ઉપર, ઓગણજ, અમદાવાદ",
+        venue:
+          "<b>ગ્રીન ડેઝર્ટ પાર્ટી પ્લોટ</b><br>ઓગણજ - વૈષ્ણોદેવી હાઈવે ઉપર, ઓગણજ, અમદાવાદ",
         mapsLink: "https://share.google/8CBi2zIUtQondA2DK",
         colour: "#B02A78",
       },
@@ -232,7 +241,8 @@ export const wedding = {
         date: "રવિવાર<br>તા. ૨૪ જાન્યુઆરી, ૨૦૨૭",
         tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૨",
         programme: [{ name: "શામ શાનદાર", time: "રાત્રે ૮-૦૦ કલાકે" }],
-        venue: "<b>ગ્રીન ડેઝર્ટ પાર્ટી પ્લોટ</b><br>ઓગણજ - વૈષ્ણોદેવી હાઈવે ઉપર, ઓગણજ, અમદાવાદ",
+        venue:
+          "<b>ગ્રીન ડેઝર્ટ પાર્ટી પ્લોટ</b><br>ઓગણજ - વૈષ્ણોદેવી હાઈવે ઉપર, ઓગણજ, અમદાવાદ",
         mapsLink: "https://share.google/8CBi2zIUtQondA2DK",
         colour: "#1F4D3A",
       },
@@ -243,8 +253,16 @@ export const wedding = {
         date: "સોમવાર<br>તા. ૨૫ જાન્યુઆરી, ૨૦૨૭",
         tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૩",
         programme: [
-          { name: "રૂડા માંડવા રોપાશે", time: "સવારે ૧૦-૦૦ કલાકે", place: "અમારા નિવાસ સ્થાને" },
-          { name: "સ્વરૂચિ ભોજન", time: "બપોરે ૧૨-૦૦ કલાકે", place: "અમારા નિવાસ સ્થાને" },
+          {
+            name: "રૂડા માંડવા રોપાશે",
+            time: "સવારે ૧૦-૦૦ કલાકે",
+            place: "અમારા નિવાસ સ્થાને",
+          },
+          {
+            name: "સ્વરૂચિ ભોજન",
+            time: "બપોરે ૧૨-૦૦ કલાકે",
+            place: "અમારા નિવાસ સ્થાને",
+          },
         ],
         venue:
           "એ-૨૦૧, શુકન - ૪, પરિશ્રમ ટાવર સામે,<br>અંકુર ચાર રસ્તા પાસે, નારણપુરા,<br>અમદાવાદ - ૩૮૦૦૧૩",
@@ -262,12 +280,17 @@ export const wedding = {
         date: "મંગળવાર<br>તા. ૨૬ જાન્યુઆરી, ૨૦૨૭",
         tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૫",
         programme: [
-          { name: "જાન પ્રસ્થાન", time: "સવારે ૮-૩૦ કલાકે", place: "અમારા નિવાસ સ્થાનેથી" },
+          {
+            name: "જાન પ્રસ્થાન",
+            time: "સવારે ૮-૩૦ કલાકે",
+            place: "અમારા નિવાસ સ્થાનેથી",
+          },
           { name: "વરતોરણ", time: "સવારે ૧૦-૦૦ કલાકે" },
           { name: "પાણિગ્રહણ સંસ્કાર", time: "બપોરે ૧૨-૩૯ કલાકે" },
           { name: "પ્રીતિભોજન", time: "બપોરે ૧૨-૦૦ કલાકે" },
         ],
-        venue: "<b>પીહુ બાગ બેન્કવેટ</b><br>ન્યુ સાયન્સ સિટી રોડ, સોલા, અમદાવાદ",
+        venue:
+          "<b>પીહુ બાગ બેન્કવેટ</b><br>ન્યુ સાયન્સ સિટી રોડ, સોલા, અમદાવાદ",
         mapsLink: "https://share.google/Liew9Ho2BmiCZbq0n",
         colour: "#9E1B32",
       },
@@ -346,7 +369,7 @@ export const wedding = {
     text: "Write a note for the newlyweds.",
     placeholder: "Type your blessing…",
     buttonText: "Send Blessing",
-    whatsappNumber: "919586580833",
+    whatsappNumber: "919426010165",
     messagePrefix: "Blessings for Manan & Ritva —",
     emptyWarning: "Please write a message first.",
   },
@@ -354,7 +377,8 @@ export const wedding = {
   /* 10. FOOTER */
   footer: {
     backgroundImage: "/assets/images/background.jpg",
-    closingLine: "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર<br>આપનું હાર્દિક સ્વાગત કરે છે.",
+    closingLine:
+      "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર<br>આપનું હાર્દિક સ્વાગત કરે છે.",
     signOff: "No flowers, no gifts<br>only blessings",
     showLogo: true,
   },
