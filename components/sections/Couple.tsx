@@ -69,7 +69,7 @@ export default function Couple() {
           </div>
         ) : null}
 
-        {/* the groom and bride as name cards, joined by a monogram */}
+        {/* the bride and groom as name cards, joined by a monogram */}
         {m.people.length ? (
           <div className="couple-names">
             {m.people.map((person, i) => (
@@ -81,10 +81,17 @@ export default function Couple() {
               </div>
             ))}
             <div className="monogram reveal" aria-hidden="true">
-              <span>M</span>
-              <i>{"♥\uFE0E"}</i>
               <span>R</span>
+              <i>{"♥\uFE0E"}</i>
+              <span>M</span>
             </div>
+          </div>
+        ) : null}
+
+        {m.welcome.familyName ? (
+          <div className="fcard couple-welcome reveal">
+            <Html className="fcard__name" html={m.welcome.familyName} />
+            <Html className="fcard__parents" html={m.welcome.parents} />
           </div>
         ) : null}
       </div>

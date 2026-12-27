@@ -2,31 +2,26 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { wedding } from "@/config/wedding";
+import { submitBlessing } from "@/lib/utils";
 import Backdrop from "../Backdrop";
 import Html, { Rule } from "../Html";
 
 /* Opens WhatsApp with the guest's message already typed out. Nothing is sent
-   from the website itself — they still press send inside WhatsApp. */
+   from the website itself — they still press send inside WhatsApp. Without a
+   confirmed number the message is only checked, never sent. */
 export default function Blessings() {
   const b = wedding.blessings;
   const [msg, setMsg] = useState("");
   const [warn, setWarn] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  if (b.enabled === false || !b.whatsappNumber) return null;
+  if (b.enabled === false) return null;
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const text = msg.trim();
-    if (!text) {
-      setWarn(b.emptyWarning);
-      inputRef.current?.focus();
-      return;
-    }
-    setWarn("");
-    const full = b.messagePrefix ? `${b.messagePrefix}\n\n${text}` : text;
-    const number = String(b.whatsappNumber).replace(/[^0-9]/g, "");
-    window.open(`https://wa.me/${number}?text=${encodeURIComponent(full)}`, "_blank", "noopener");
+    const result = submitBlessing(msg, b, (url) => window.open(url, "_blank", "noopener"));
+    setWarn(result.note);
+    if (!result.ok) inputRef.current?.focus();
   };
 
   return (
@@ -50,7 +45,7 @@ export default function Blessings() {
             id="blessingInput"
             className="blessing__input"
             rows={4}
-            maxLength={900}
+            maxLength={b.maxLength}
             autoComplete="off"
             placeholder={b.placeholder || ""}
             value={msg}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { wedding } from "@/config/wedding";
 import Backdrop from "../Backdrop";
 import Html, { Rule } from "../Html";
@@ -11,6 +11,7 @@ export default function Scratch() {
   const cardRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const doneRef = useRef(false);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
     const card = cardRef.current;
@@ -19,6 +20,7 @@ export default function Scratch() {
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
     let drawing = false;
+    let travelled = 0; // how far this stroke has moved: a tap hardly moves
     let last: { x: number; y: number } | null = null;
 
     const paintCover = () => {
@@ -78,6 +80,7 @@ export default function Scratch() {
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       if (last) {
+        travelled += Math.hypot(p.x - last.x, p.y - last.y);
         ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
       }
       ctx.beginPath(); ctx.arc(p.x, p.y, radius, 0, Math.PI * 2); ctx.fill();
@@ -98,11 +101,12 @@ export default function Scratch() {
       if (doneRef.current) return;
       doneRef.current = true;
       card.classList.add("is-done");
+      setDone(true);
     };
 
     const start = (e: MouseEvent | TouchEvent) => {
       if (doneRef.current) return;
-      drawing = true; last = null;
+      drawing = true; last = null; travelled = 0;
       card.classList.add("is-touched");
       scratchAt(pointFrom(e));
       e.preventDefault();
@@ -115,8 +119,12 @@ export default function Scratch() {
     const end = () => {
       if (!drawing) return;
       drawing = false; last = null;
-      if (!doneRef.current && clearedRatio() > 0.45) finish();
+      if (!doneRef.current && (travelled < 8 || clearedRatio() > 0.45)) finish();
     };
+    // a touch the browser took over is not a tap
+    const cancel = () => { travelled = Infinity; end(); };
+    // screen readers send a bare click, with no press before it
+    const click = (e: MouseEvent) => { if (e.detail === 0) finish(); };
     const key = (e: KeyboardEvent) => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); finish(); }
     };
@@ -127,7 +135,8 @@ export default function Scratch() {
     canvas.addEventListener("touchstart", start, { passive: false });
     canvas.addEventListener("touchmove", move, { passive: false });
     window.addEventListener("touchend", end);
-    window.addEventListener("touchcancel", end);
+    window.addEventListener("touchcancel", cancel);
+    canvas.addEventListener("click", click);
     canvas.addEventListener("keydown", key);
 
     // repaints once the site is shown (the card has no size before that)
@@ -145,7 +154,8 @@ export default function Scratch() {
       canvas.removeEventListener("touchstart", start);
       canvas.removeEventListener("touchmove", move);
       window.removeEventListener("touchend", end);
-      window.removeEventListener("touchcancel", end);
+      window.removeEventListener("touchcancel", cancel);
+      canvas.removeEventListener("click", click);
       canvas.removeEventListener("keydown", key);
     };
   }, [s.coverLabel]);
@@ -163,15 +173,18 @@ export default function Scratch() {
         </div>
 
         <div className="card-scratch reveal" ref={cardRef}>
-          <div className="card-scratch__under">
-            <Html className="cs-small" html={s.revealSmallText} />
-            <Html className="cs-big" html={s.revealBigText} />
-            <Html className="cs-sub" html={s.revealSubText} />
+          <div className="card-scratch__under" role="status">
+            {/* hidden from screen readers until revealed, then announced */}
+            <div aria-hidden={!done}>
+              <Html className="cs-small" html={s.revealSmallText} />
+              <Html className="cs-big" html={s.revealBigText} />
+              <Html className="cs-sub" html={s.revealSubText} />
+            </div>
           </div>
           <canvas
             ref={canvasRef}
             className="card-scratch__cover"
-            tabIndex={0}
+            tabIndex={done ? -1 : 0}
             role="button"
             aria-label={s.text}
           />

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { wedding, type WeddingEvent } from "@/config/wedding";
-import { bgStyle, onScrollFrame, rgbOf } from "@/lib/utils";
+import { bgStyle, onScrollFrame, prefersReducedMotion, rgbOf } from "@/lib/utils";
 import Html, { Rule } from "../Html";
 
 const Corners = () => (
@@ -12,6 +12,26 @@ const Corners = () => (
     <i className="cnr cnr--bl" />
     <i className="cnr cnr--br" />
   </>
+);
+
+/* a covered serving platter, drawn in the card's own line colour */
+const Platter = ({ label }: { label?: string }) => (
+  <svg
+    className="prog__icon"
+    viewBox="0 0 48 32"
+    role="img"
+    aria-label={label}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <circle cx="24" cy="5" r="2.5" />
+    <path d="M8 24a16 16 0 0 1 32 0" />
+    <path d="M14 21a10 10 0 0 1 6-7" />
+    <path d="M3 24h42M8 24l3 5h26l3-5" />
+  </svg>
 );
 
 function EventCard({
@@ -26,26 +46,24 @@ function EventCard({
   const e = wedding.celebrations;
   const [flipped, setFlipped] = useState(false);
   const cardRef = useRef<HTMLElement>(null);
+  const shown = useRef(false);
   // toggled on the element itself so React never overwrites the reveal class
   useEffect(() => {
-    cardRef.current?.classList.toggle("is-flipped", flipped);
+    const card = cardRef.current;
+    if (!card || shown.current === flipped) return;
+    shown.current = flipped;
+    card.classList.toggle("is-flipped", flipped);
+    // the two sides differ in height: bring the guest to the top of this card
+    card.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
   }, [flipped]);
   const side = index % 2 === 0 ? "left" : "right";
   const colour = rgbOf(ev.colour);
   const rows = (
     [
-      [e.labels.date, ev.date, false],
-      [e.labels.tithi, ev.tithi, false],
-      [ev.venueLabel || e.labels.venue, ev.venue, true],
-      [e.labels.dressCode, ev.dressCode, true],
+      [e.labels.date, ev.date],
+      [e.labels.venue, ev.venue],
     ] as const
   ).filter(([, v]) => v);
-  const row = ([k, v, wide]: (typeof rows)[number]) => (
-    <div key={k} className={wide ? "is-wide" : undefined}>
-      <dt>{k}</dt>
-      <dd dangerouslySetInnerHTML={{ __html: v as string }} />
-    </div>
-  );
   const label = flipped
     ? e.backButton
     : e.detailsButton.replace("{event}", ev.title || "");
@@ -60,13 +78,12 @@ function EventCard({
     >
       {/* the details live on the BACK of the card — the button turns it over */}
       <div className="ecard__flip">
-        <div className="ecard__face ecard__face--front" aria-hidden={flipped}>
+        <div className="ecard__face ecard__face--front" inert={flipped}>
           <Corners />
           {ev.image ? (
             <button
               className="ecard__media"
               type="button"
-              tabIndex={flipped ? -1 : 0}
               aria-label={ev.title}
               onClick={() => onOpen(ev.full || ev.image || "")}
             >
@@ -89,13 +106,13 @@ function EventCard({
             >
               <div className="ecard__card-words">
                 <span className="ecard__card-lotus" aria-hidden="true">&#10045;</span>
-                <Html className="ecard__card-tagline" html={ev.tagline} />
                 <Html as="h3" className="ecard__card-title" html={ev.title} />
                 {ev.backdrop ? (
                   <span className="ecard__card-orn" aria-hidden="true"><i />&#10047;<i /></span>
                 ) : null}
                 <Html className="ecard__card-day" html={ev.date} />
-                <Html className="ecard__card-tithi" html={ev.tithi} />
+                <Html className="ecard__card-time" html={ev.time} />
+                <Html className="ecard__card-venue" html={ev.venue} />
                 {ev.backdrop ? null : (
                   <span className="ecard__card-lotus" aria-hidden="true">&#10045;</span>
                 )}
@@ -103,30 +120,43 @@ function EventCard({
             </div>
           )}
         </div>
-        <div className="ecard__face ecard__face--back" aria-hidden={!flipped}>
+        <div className="ecard__face ecard__face--back" inert={!flipped}>
           <Corners />
           <div className="ecard__back">
-            <Html className="ecard__back-eyebrow" html={e.cardEyebrow} />
             <Html as="h4" className="ecard__back-title" html={ev.title} />
             <div className="ecard__back-rule"><i /><span>&#10022;</span><i /></div>
+            <Html className="ecard__intro" html={ev.intro} />
+            {ev.programme?.length ? (
+              <dl className="ecard__meta">
+                <div className="is-wide">
+                  <dt>{e.labels.programme}</dt>
+                  <dd className="prog">
+                    {ev.programme.map((item, i) => (
+                      <div className="prog__item" key={i}>
+                        <Html className="prog__name" html={item.name} />
+                        {item.icon === "platter" ? <Platter label={item.iconLabel} /> : null}
+                        <Html className="prog__time" html={item.time} />
+                      </div>
+                    ))}
+                  </dd>
+                </div>
+              </dl>
+            ) : null}
+            {ev.notice ? (
+              <div className="ecard__notice">
+                <Html as="h5" html={ev.notice.heading} />
+                <Html html={ev.notice.text} />
+              </div>
+            ) : null}
+            {ev.verses?.map((v, i) => <Html className="ecard__verse" html={v} key={i} />)}
             {rows.length ? (
               <dl className="ecard__meta">
-                {rows.filter(([, , wide]) => !wide).map(row)}
-                {ev.programme?.length ? (
-                  <div className="is-wide">
-                    <dt>{e.labels.programme}</dt>
-                    <dd className="prog">
-                      {ev.programme.map((item, i) => (
-                        <div className="prog__item" key={i}>
-                          <Html className="prog__name" html={item.name} />
-                          <Html className="prog__time" html={item.time} />
-                          <Html className="prog__place" html={item.place} />
-                        </div>
-                      ))}
-                    </dd>
+                {rows.map(([k, v]) => (
+                  <div className="is-wide" key={k}>
+                    <dt>{k}</dt>
+                    <dd dangerouslySetInnerHTML={{ __html: v as string }} />
                   </div>
-                ) : null}
-                {rows.filter(([, , wide]) => wide).map(row)}
+                ))}
               </dl>
             ) : null}
             {ev.mapsLink ? (
@@ -135,7 +165,6 @@ function EventCard({
                 href={ev.mapsLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                tabIndex={flipped ? 0 : -1}
               >
                 <span>{e.mapsButton}</span>
               </a>
@@ -146,7 +175,6 @@ function EventCard({
       <div className="ecard__body">
         {/* the lettered front already carries the title */}
         {ev.image ? <Html as="h3" className="ecard__title" html={ev.title} /> : null}
-        <Html className="ecard__text" html={ev.text} />
         <button
           className="btn btn--flip ecard__toggle"
           type="button"

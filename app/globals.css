@@ -1373,7 +1373,7 @@ body :is(p,h1,h2,h3,h4,b,i,span,a,dt,dd,button,textarea,label),
 .gate__names .amp{ font-size:.62em; vertical-align:.08em; }
 .gate__hint{ font-size:clamp(15px,3.9vw,17px); color:rgba(253,246,236,.8); }
 .cs-small{ font-size:clamp(15px,4vw,18px); }
-.cs-big{ font-size:clamp(29px,7.8vw,40px); }
+.cs-big{ font-size:clamp(23px,6.4vw,34px); }
 .cs-sub{ font-size:clamp(16px,4.2vw,19px); }
 .blessing__input{ font-size:clamp(18px,4.6vw,21px); }
 .blessing__note{ font-size:clamp(16px,4.2vw,18px); }
@@ -1445,7 +1445,7 @@ body :is(p,h1,h2,h3,h4,b,i,span,a,dt,dd,button,textarea,label),
 
 /* ============================================= ARTWORK-BACKED CARDS ===
    An event with a "backdrop" has its words written over that picture, and its
-   "theme" (ecard--carnival, ecard--mandap…) sets colours taken from the
+   "theme" (ecard--carnival, ecard--vivah) sets colours taken from the
    picture, plus where the empty space for the words is (--art-top/bottom). */
 .ecard__card-words{ display:contents; }
 
@@ -1463,41 +1463,6 @@ body :is(p,h1,h2,h3,h4,b,i,span,a,dt,dd,button,textarea,label),
   --art-paper:#fff8ef;
   --art-top:15%;  --art-bottom:41%;
 }
-/* the mandap muhurat: marigold strings, a cloudy sky and a brass Ganesh */
-.ecard--mandap{
-  --art-title-1:#8e1c12;
-  --art-title-2:#c2410c;
-  --art-shine:#f5a623;
-  --art-accent:#b36b00;
-  --art-orn:#e8890c;
-  --art-line:#c8962e;
-  --art-lotus:#e8890c;
-  --art-ink:#5a3414;
-  --art-ink-rgb:90,52,20;
-  --art-frame-rgb:214,128,14;
-  --art-paper:#fffaf0;
-  --art-top:16.5%; --art-bottom:51.5%;
-}
-/* shaam shaandaar: a cream scalloped arch between a palm and a dome,
-   sage leaves, pink blossoms and a dancing couple */
-.ecard--shaam{
-  --art-title-1:#173f2b;
-  --art-title-2:#2f6b3c;
-  --art-shine:#c9a063;
-  --art-accent:#7b2a33;
-  --art-orn:#e48aa0;
-  --art-line:#d9a184;
-  --art-lotus:#c9a063;
-  --art-ink:#3e3a2a;
-  --art-ink-rgb:62,58,42;
-  --art-frame-rgb:217,161,132;
-  --art-paper:#f7f0dc;
-  --art-top:19%; --art-bottom:44%;
-}
-/* the arch sits right of centre, so the words do too */
-.ecard--shaam .ecard__card--art .ecard__card-words{ left:31%; right:8%; }
-.ecard--shaam .ecard__card--art .ecard__card-title{ font-size:11cqw; }
-
 /* the wedding: an ivory arch with a faint mandala, the couple on a swing,
    sage greenery, blush blossoms and gold flecks */
 .ecard--vivah{
@@ -1517,8 +1482,6 @@ body :is(p,h1,h2,h3,h4,b,i,span,a,dt,dd,button,textarea,label),
 /* inside the arch, clear of the blossom branches */
 .ecard--vivah .ecard__card--art .ecard__card-words{ left:14%; right:14%; }
 .ecard--vivah .ecard__card--art .ecard__card-title{ font-size:10.5cqw; }
-.ecard--mandap .ecard__card-lotus{ display:none; } /* the garlands already crown it */
-.ecard--mandap .ecard__card--art .ecard__card-title{ font-size:11cqw; }
 
 /* the mat around the artwork: paper, with a frame in the picture's colour */
 .ecard--art .ecard__face{
@@ -1806,3 +1769,83 @@ body :is(p,h1,h2,h3,h4,b,i,span,a,dt,dd,button,textarea,label),
   padding:clamp(10px,2.6vw,13px) clamp(20px,5vw,28px);
   font-size:clamp(13px,3.4vw,15px) !important;
 }
+
+
+/* ===================================== SHETH FAMILY ADDITIONS ========= */
+
+/* a name and its honorific stay on one line */
+.nb{ white-space:nowrap; }
+/* the longer couple line needs its room on small, short screens */
+@media (max-height:760px) and (max-width:700px){
+  .gate__inner{ padding-block:14px; }
+  .gate__logo{ width:min(130px, 19svh); }
+  .gate .orn{ display:none; }
+  .gate__names{ margin-top:8px; font-size:clamp(28px,8.6vw,34px); }
+  .gate .rule{ margin-block:10px; }
+  .btn--gate{ margin-top:12px; }
+  .gate__hint{ margin-top:12px; }
+}
+
+.fcard__note{ font-size:clamp(16px,4.3vw,19px); color:rgba(232,207,139,.85); }
+.couple-welcome{ max-width:760px; margin:clamp(18px,4.4vw,30px) auto 0; }
+
+/* -- family cards -- */
+.fcard--wide{ grid-column:1 / -1; width:100%; max-width:900px; justify-self:center; }
+.fcard__closing{
+  margin:clamp(16px,4vw,24px) 0 0;
+  font-size:clamp(18px,4.7vw,21px); font-weight:600; line-height:1.6;
+  color:var(--light-gold);
+}
+.fcard__pairs{ display:grid; gap:14px; margin-top:clamp(14px,3.4vw,20px); }
+.fcard__pair{ display:grid; gap:2px 24px; }
+.fcard__pair p{ margin:0; font-size:clamp(18px,4.7vw,21px); line-height:1.5; overflow-wrap:anywhere; }
+.fcard__voices{ display:grid; gap:clamp(22px,5vw,32px); margin-top:clamp(14px,3.4vw,20px); }
+.fcard__speaker{ margin:0 0 6px; font-size:clamp(18px,4.7vw,21px); font-weight:600; color:var(--light-gold); }
+.fcard__verse{ margin:0; font-size:clamp(18px,4.7vw,20px); line-height:1.6; }
+@media (min-width:600px){ .fcard__pair{ grid-template-columns:1fr 1fr; } }
+@media (min-width:900px){ .fcard__voices{ grid-template-columns:1fr 1fr; } }
+
+/* -- event cards: front -- */
+.ecard__card--art .ecard__card-time{
+  margin:0; font-size:5.4cqw; line-height:1.45; font-weight:600; color:var(--art-title-2);
+}
+.ecard__card--art .ecard__card-venue{
+  margin:0; font-size:4.7cqw; line-height:1.45; color:var(--art-ink);
+}
+.ecard.is-in .ecard__card--art .ecard__card-time{ animation-delay:1.65s; }
+.ecard.is-in .ecard__card--art .ecard__card-venue{ animation-delay:1.8s; }
+.ecard--carnival .ecard__card--art .ecard__card-title{ font-size:11cqw; }
+
+/* -- event cards: only the side being shown sets the card's height, so the
+   long wedding details never stretch the picture on the front -- */
+.ecard{ scroll-margin-top:16px; }
+.ecard:not(.is-flipped) .ecard__face--back{ position:absolute; inset:0; align-items:flex-start; }
+.ecard.is-flipped .ecard__face--front{ position:absolute; inset:0 0 auto; }
+
+/* -- event cards: details -- */
+.ecard__intro, .ecard__verse{
+  margin:0 0 clamp(16px,4vw,22px);
+  font-size:clamp(17px,4.5vw,20px); line-height:1.6; color:#3d2412;
+}
+.ecard__verse{ margin:clamp(16px,4vw,22px) 0; }
+.prog__icon{ display:block; width:44px; height:auto; margin:2px auto 4px; color:var(--art-title-2, var(--light-gold)); }
+.ecard__notice{
+  margin-top:clamp(14px,3.4vw,18px);
+  padding:14px 16px;
+  border:1px solid rgba(var(--art-frame-rgb),.5);
+  border-radius:4px;
+  background:rgba(255,255,255,.45);
+  color:#3d2412;
+}
+.ecard__notice h5{
+  margin:0 0 4px; font-family:var(--font-display);
+  font-size:clamp(18px,4.8vw,21px); font-weight:600; color:var(--art-title-2);
+}
+.ecard__notice p{ margin:0; font-size:clamp(17px,4.5vw,19px); line-height:1.55; }
+
+/* the bride's longer name needs a wider card: stack the profiles on tablets */
+@media (min-width:760px) and (max-width:1099px){
+  .couple-names{ grid-template-columns:1fr; }
+}
+/* room for both names on one line of the opening screen */
+@media (min-width:760px){ .gate__inner{ max-width:760px; } }

@@ -13,7 +13,23 @@ export function rgbOf(hex?: string): string | null {
 
 export function coupleNames() {
   const c = wedding.couple;
-  return [c.groomName, c.separator || "&", c.brideName].filter(Boolean).join(" ");
+  return [c.brideName, c.separator || "&", c.groomName].filter(Boolean).join(" ");
+}
+
+/** checks a blessing before it is handed to `deliver`; returns the note to show */
+export function submitBlessing(
+  message: string,
+  b: typeof wedding.blessings,
+  deliver: (url: string) => void,
+): { ok: boolean; note: string } {
+  const text = message.trim();
+  if (!text) return { ok: false, note: b.emptyWarning };
+  if (text.length > b.maxLength) return { ok: false, note: b.tooLongWarning };
+  const number = b.whatsappNumber.replace(/[^0-9]/g, "");
+  if (!number) return { ok: false, note: b.unavailableNotice };
+  const full = b.messagePrefix ? `${b.messagePrefix}\n\n${text}` : text;
+  deliver(`https://wa.me/${number}?text=${encodeURIComponent(full)}`);
+  return { ok: true, note: "" };
 }
 
 export const bgStyle = (src?: string) =>

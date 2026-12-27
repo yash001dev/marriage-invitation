@@ -32,19 +32,22 @@ export type WeddingEvent = {
   /** a styling theme for the whole card, e.g. "carnival" (see globals.css) */
   theme?: string;
   title: string;
-  /** small line above the title on the card */
-  tagline?: string;
-  text?: string;
+  /** shown on the card's front and again in its details */
   date?: string;
-  /** Vikram Samvat tithi */
-  tithi?: string;
-  programme?: { name: string; time: string; place?: string }[];
-  /** optional heading above the venue, instead of "Venue" */
-  venueLabel?: string;
+  /** starting time, on the front */
+  time?: string;
+  /** the opening words of the details */
+  intro?: string;
+  /** a row has a name, or only a drawn icon beside its time */
+  programme?: { name?: string; icon?: "platter"; iconLabel?: string; time: string }[];
+  /** a request shown directly below the programme */
+  notice?: { heading: string; text: string };
+  /** prayers and verses, below the programme */
+  verses?: string[];
+  /** shown on the front and in the details */
   venue?: string;
   /** Google Maps link for this function's venue; shows a button on the card's back */
   mapsLink?: string;
-  dressCode?: string;
   colour?: string;
 };
 
@@ -53,40 +56,62 @@ export type Family = {
   familyName: string;
   parents?: string;
   note?: string;
+  /** names in two columns; each pair stays together on a phone */
+  pairs?: [string, string][];
+  /** who is speaking, and their verse */
+  voices?: { speaker: string; verse: string }[];
+  /** a centred last line */
+  closing?: string;
+  /** the card takes the full width */
+  wide?: boolean;
 };
+
+/* names that must never be split from their honorific at a line end */
+const RITVA = '<span class="nb">ચિ.સૌ.કાં. રીત્વા</span>';
+const MANAN = '<span class="nb">ચિ. મનન</span>';
+
+/* used by the wedding card AND the venue section */
+const PIHU_BAUG = {
+  name: "પીહુ બાગ",
+  address: "ન્યૂ સાયન્સ સિટી રોડ, સોલા, અમદાવાદ – ૩૮૦૦૬૦",
+  mapsLink: "https://share.google/Liew9Ho2BmiCZbq0n",
+};
+
+const WEDDING_DATE = "મંગળવાર, ૨૬ જાન્યુઆરી ૨૦૨૭";
+
+const PAGE_TITLE = "ચિ.સૌ.કાં. રીત્વા ♥ ચિ. મનન — શ્રી જૈન વિવાહ સંસ્કાર";
 
 export const wedding = {
   /* 1. THE BASICS */
   couple: {
-    groomName: "ચિ. મનન",
-    brideName: "ચિ. રીત્વા",
+    brideName: RITVA,
+    groomName: MANAN,
     separator: "♥\uFE0E", // \uFE0E keeps the heart gold instead of a red emoji
     hashtag: "#ManનીRit", // set to "" to hide it everywhere
-    weddingDate: "મંગળવાર, તા. ૨૬ જાન્યુઆરી, ૨૦૨૭",
-    browserTitle: "ચિ. મનન ♥ ચિ. રીત્વા — શ્રી જૈન વિવાહ સંસ્કાર",
-    description:
-      "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર આપનું હાર્દિક સ્વાગત કરે છે.",
+    weddingDate: WEDDING_DATE,
+    browserTitle: PAGE_TITLE,
     /* the #ManનીRit logo, background removed. Used on the opening screen and
        in the footer. The full-size PNG is assets/ManniRit-logo-transparent.png */
     logo: "/assets/images/logo/manani-rit-logo.webp",
-    logoAlt: "#ManનીRit — Manan & Ritva",
+    logoAlt: "Ritva and Manan — #ManનીRit",
   },
 
   /* 1b. LINK PREVIEW — what WhatsApp, Instagram, Facebook etc. show when the
-     link is shared. siteUrl: the live address of the site, e.g.
-     "https://manan-ritva.vercel.app". Left empty, Vercel's own address is used.
+     link is shared.
+     siteUrl: the confirmed public address of THIS (Sheth family) invitation.
+     While it is "", the canonical link, og:url and preview image are left out,
+     so no wrong or private address can be shared.
      image: 1200×630, under 300 KB. */
   share: {
-    siteUrl: "https://sanghavi-family-invitation.vercel.app",
-    title: "ચિ. મનન ♥ ચિ. રીત્વા — શ્રી જૈન વિવાહ સંસ્કાર",
+    siteUrl: "",
+    title: PAGE_TITLE,
     description:
-      "આપ સૌને અમારા શુભ લગ્નોત્સવમાં પધારવા ભાવભર્યું આમંત્રણ · " +
-      "૨૪ – ૨૬ જાન્યુઆરી, ૨૦૨૭ · અમદાવાદ",
+      "અમારી લાડકી રીત્વા અને મનનના શુભ વિવાહ પ્રસંગે શેઠ પરિવારનું આપને ભાવભર્યું આમંત્રણ. " +
+      "૨૪ જાન્યુઆરીએ રંગોત્સવ અને ૨૬ જાન્યુઆરીએ શુભ વિવાહ, અમદાવાદ.",
     image: "/assets/images/share/whatsapp-preview.jpg",
     imageWidth: 1200,
     imageHeight: 630,
-    imageAlt:
-      "Manan & Ritva — Jain wedding invitation, 24–26 January 2027, Ahmedabad",
+    imageAlt: "Ritva and Manan — #ManનીRit",
     siteName: "#ManનીRit",
   },
 
@@ -122,13 +147,12 @@ export const wedding = {
     backgroundVideo: "/assets/videos/hero-background.mp4",
     posterImage: "/assets/images/background.jpg",
     eyebrow:
-      "॥ શ્રી આદિનાથાય નમઃ ॥<br>" +
-      "॥ શ્રી ગૌતમ સ્વામીને નમઃ ॥<br>" +
+      "॥ શ્રી આશાપૂરણ પાર્શ્વનાથાય નમઃ ॥<br>" +
       "॥ શ્રી ગણેશાય નમઃ ॥<br>" +
-      "॥ કુળદેવી શ્રી અંબે માતાને નમઃ ॥",
+      "॥ શ્રી ચિંતામણિ પાર્શ્વનાથાય નમઃ ॥",
     heading: "",
     subheading:
-      "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર<br>આપનું હાર્દિક સ્વાગત કરે છે.",
+      "સ્નેહના સંગાથે<br>શેઠ પરિવાર આપનું હાર્દિક સ્વાગત કરે છે.",
     buttonText: "Scroll",
   },
 
@@ -141,8 +165,8 @@ export const wedding = {
     heading: "Save the Date",
     text: "Scratch the card to reveal our wedding date.",
     revealSmallText: "॥ મંગલ દિન ॥",
-    revealBigText: "૨૬ જાન્યુઆરી, ૨૦૨૭",
-    revealSubText: "મંગળવાર &nbsp;·&nbsp; સંવત ૨૦૮૩ પોષ વદ - ૫",
+    revealBigText: WEDDING_DATE,
+    revealSubText: "સંવત ૨૦૮૩, પોષ વદ ૫",
     coverLabel: "Scratch Here",
   },
 
@@ -155,7 +179,9 @@ export const wedding = {
     backgroundArt: "jaali",
     eyebrow: "",
     heading: "શ્રી જૈન વિવાહ સંસ્કાર",
-    text: "ચિ. મનન ના જૈન વિવાહ સંસ્કાર<br>ચિ. રીત્વા સાથે નિરધાર્યા છે.",
+    text:
+      'અમારી લાડકી <span class="nb">ચિ.સૌ.કાં. રીત્વાના</span> જૈન વિવાહ સંસ્કાર<br>' +
+      `${MANAN} સાથે નિર્ધાર્યા છે.`,
     photos: [
       {
         image: "/assets/images/couple/manan-ritva.jpg",
@@ -178,18 +204,25 @@ export const wedding = {
     ] as Photo[],
     people: [
       {
-        side: "દેવગામ (અમરેલી) નિવાસી, હાલ અમદાવાદ",
-        familyName: "ચિ. મનન",
+        familyName: RITVA,
         parents:
-          "અ.સૌ. અસ્મિતાબેન તથા<br>શ્રી હિરેનભાઈ શાંતિલાલ સંઘવી<br>ના સુપુત્ર",
+          "શ્રીમતી જેમીનીબેન તથા<br>શ્રી તેજસકુમાર સુબોધચંદ્ર શેઠની સુપુત્રી",
+        note: "ખેડા નિવાસી, હાલ અમદાવાદ",
       },
       {
-        side: "ખેડા નિવાસી, હાલ અમદાવાદ",
-        familyName: "ચિ. રીત્વા",
+        familyName: MANAN,
         parents:
-          "અ.સૌ. જેમીનીબેન તથા<br>શ્રી તેજસકુમાર સુબોધચંદ્ર શેઠ<br>ની સુપુત્રી",
+          "શ્રીમતી અસ્મિતાબેન તથા<br>શ્રી હિરેનભાઈ શાંતિલાલ સંઘવીના સુપુત્ર",
+        note: "દેવગામ (અમરેલી) નિવાસી, હાલ અમદાવાદ",
       },
     ] as Family[],
+    /* directly below the two name cards */
+    welcome: {
+      familyName: "મનન, હવે તમે પણ અમારા…",
+      parents:
+        "રીત્વાને મળ્યો જીવનસાથી, અમને મળ્યો દીકરો.<br>" +
+        "આ ઘરની ખુશીઓમાં હવે તમારું હાસ્ય પણ ભળ્યું.",
+    } as Family,
   },
 
   /* 7. WEDDING CELEBRATIONS
@@ -202,96 +235,64 @@ export const wedding = {
     text: "",
     detailsButton: "View Details",
     backButton: "Back",
-    cardEyebrow: "હૃદયસભર નિમંત્રણ",
     labels: {
       date: "Date",
-      tithi: "Tithi",
       programme: "Programme",
       venue: "Venue",
-      dressCode: "Dress Code",
     },
     mapsButton: "Open in Google Maps",
     events: [
       {
         backdrop: "/assets/images/events/carnival.jpg",
         theme: "carnival",
-        tagline: "ઉત્સવ-ઉમંગથી ભરપૂર",
-        title: "કાર્નિવલ",
-        text:
-          "શુભ લગ્નોત્સવની ખુશીઓને બમણી કરવા ફુલોના રંગ, સંગીત, નૃત્ય અને " +
-          "સ્નેહમિલનની મસ્તી ભરી મહેફીલ",
-        date: "રવિવાર<br>તા. ૨૪ જાન્યુઆરી, ૨૦૨૭",
-        tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૨",
+        title: "રીત્વા–મનનનો રંગોત્સવ",
+        date: "રવિવાર, ૨૪ જાન્યુઆરી ૨૦૨૭",
+        time: "સવારે ૯:૩૦ વાગ્યાથી",
+        intro:
+          "લગ્નની ભેટમાં અમને તમારો એક આખો રવિવાર આપશો ને?<br>" +
+          "સવારે મન મૂકીને નાચવાનું, બપોરે અમને પીઠી ચોળવાની…<br>" +
+          "ફૂલોની હોળી પણ રમવાની, એટલે તૈયાર થઈને આવજો હોં!<br>" +
+          "સાંજે રાગ અને રાસમાં સાથે મળીને ‘Once More!’ની બૂમો પાડવાની!",
         programme: [
-          { name: "કાર્નિવલ", time: "સવારે ૯-૩૦ કલાકથી" },
-          {
-            name: "ભાવતા ભોજન",
-            time: "બપોરે ૧૨-૦૦ કલાકે<br>સાંજે ૪-૦૦ થી ૬-૦૦ કલાકે",
-          },
+          { name: "નૃત્ય અને ઉજવણી", time: "સવારે ૯:૩૦ વાગ્યાથી" },
+          { name: "સ્નેહભોજન", time: "બપોરે ૧૨:૦૦ વાગ્યે" },
+          { name: "પીઠી", time: "બપોરે" },
+          { icon: "platter", iconLabel: "Serving platter", time: "સાંજે ૪:૦૦થી ૬:૦૦ વાગ્યા સુધી" },
+          { name: "રાગ અને રાસ", time: "સાંજે" },
         ],
-        venue:
-          "<b>ગ્રીન ડેઝર્ટ પાર્ટી પ્લોટ</b><br>ઓગણજ - વૈષ્ણોદેવી હાઈવે ઉપર, ઓગણજ, અમદાવાદ",
+        venue: "The Green Desert Garden Restaurant<br>ઓગણજ, અમદાવાદ",
         mapsLink: "https://share.google/8CBi2zIUtQondA2DK",
         colour: "#B02A78",
       },
       {
-        backdrop: "/assets/images/events/shaam.jpg",
-        theme: "shaam",
-        title: "શામ શાનદાર",
-        date: "રવિવાર<br>તા. ૨૪ જાન્યુઆરી, ૨૦૨૭",
-        tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૨",
-        programme: [{ name: "શામ શાનદાર", time: "રાત્રે ૮-૦૦ કલાકે" }],
-        venue:
-          "<b>ગ્રીન ડેઝર્ટ પાર્ટી પ્લોટ</b><br>ઓગણજ - વૈષ્ણોદેવી હાઈવે ઉપર, ઓગણજ, અમદાવાદ",
-        mapsLink: "https://share.google/8CBi2zIUtQondA2DK",
-        colour: "#1F4D3A",
-      },
-      {
-        backdrop: "/assets/images/events/mandap.jpg",
-        theme: "mandap",
-        title: "રૂડા માંડવા રોપાશે",
-        date: "સોમવાર<br>તા. ૨૫ જાન્યુઆરી, ૨૦૨૭",
-        tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૩",
-        programme: [
-          {
-            name: "રૂડા માંડવા રોપાશે",
-            time: "સવારે ૧૦-૦૦ કલાકે",
-            place: "અમારા નિવાસ સ્થાને",
-          },
-          {
-            name: "સ્વરૂચિ ભોજન",
-            time: "બપોરે ૧૨-૦૦ કલાકે",
-            place: "અમારા નિવાસ સ્થાને",
-          },
-        ],
-        venue:
-          "એ-૨૦૧, શુકન - ૪, પરિશ્રમ ટાવર સામે,<br>અંકુર ચાર રસ્તા પાસે, નારણપુરા,<br>અમદાવાદ - ૩૮૦૦૧૩",
-        mapsLink: "https://share.google/mHJ4WIpWbqQogmDur",
-        colour: "#FFC42E",
-      },
-      {
         backdrop: "/assets/images/events/vivah.jpg",
         theme: "vivah",
-        tagline: "॥ મંગલ દિન ॥",
         title: "શ્રી જૈન વિવાહ સંસ્કાર",
-        text:
-          "આ અવસરે નવદંપતિને “સદાચારમય કર્તવ્યનિષ્ઠ જીવન જીવો” એવા મંગલ આશિષ આપવા " +
-          "અને આ અવસરને ઉત્સવમય બનાવવા અમારું હૃદયસભર નિમંત્રણ છે.",
-        date: "મંગળવાર<br>તા. ૨૬ જાન્યુઆરી, ૨૦૨૭",
-        tithi: "સંવત ૨૦૮૩<br>પોષ વદ - ૫",
+        date: WEDDING_DATE,
+        time: "સવારે ૧૦:૦૦ વાગ્યે",
+        intro: "વિધિમાં જોડાશે હાથ, જીવનભર રહેશે સાથ.",
         programme: [
-          {
-            name: "જાન પ્રસ્થાન",
-            time: "સવારે ૮-૩૦ કલાકે",
-            place: "અમારા નિવાસ સ્થાનેથી",
-          },
-          { name: "વરતોરણ", time: "સવારે ૧૦-૦૦ કલાકે" },
-          { name: "પાણિગ્રહણ સંસ્કાર", time: "બપોરે ૧૨-૩૯ કલાકે" },
-          { name: "પ્રીતિભોજન", time: "બપોરે ૧૨-૦૦ કલાકે" },
+          { name: "જાનનું આગમન", time: "સવારે ૧૦:૦૦ વાગ્યે" },
+          { name: "હસ્તમેળાપ", time: "બપોરે ૧૨:૩૯ વાગ્યે" },
+          { name: "વિદાય", time: "બપોરે ૩:૩૦ વાગ્યે" },
         ],
-        venue:
-          "<b>પીહુ બાગ બેન્કવેટ</b><br>ન્યુ સાયન્સ સિટી રોડ, સોલા, અમદાવાદ",
-        mapsLink: "https://share.google/Liew9Ho2BmiCZbq0n",
+        notice: {
+          heading: "સવિનય વિનંતી",
+          text: "અંતરાયની અવસ્થામાં બહેનો જૈન ધાર્મિક વિધિમાં પ્રત્યક્ષ ભાગ લેવાનું ટાળે.",
+        },
+        verses: [
+          "મંગલં ભગવાન્ વીરો, મંગલં ગૌતમપ્રભુઃ ।<br>" +
+            "મંગલં સ્થૂલિભદ્રાદ્યાઃ, જૈનધર્મોઽસ્તુ મંગલમ્ ॥",
+          "જિનશાસનની પાવન છાંયે યોજાનારા આ શુભ વિવાહમાં<br>" +
+            "નવદંપતીને આશીર્વાદ આપવા પધારજો.",
+          "કંકુના અક્ષરે લખાય બે હૈયાંની પ્રીત,<br>" +
+            "મંગલ સ્વરોમાં ગુંજે જીવનભરના સંગાથનું ગીત,<br>" +
+            "જિનવાણીના અજવાળે શરૂ થાય સહજીવનની રાહ.<br>" +
+            "સ્નેહને મળે સંસ્કાર, અને સાથને ધર્મનો આધાર…<br>" +
+            "એ જૈન વિવાહ.",
+        ],
+        venue: `${PIHU_BAUG.name}, ${PIHU_BAUG.address}`,
+        mapsLink: PIHU_BAUG.mapsLink,
         colour: "#9E1B32",
       },
     ] as WeddingEvent[],
@@ -308,35 +309,60 @@ export const wedding = {
     families: [
       {
         side: "॥ નિમંત્રક ॥",
-        familyName: "શ્રી હિરેનભાઈ શાંતિલાલ સંઘવી",
-        parents:
-          "શ્રી અનિશાબેન - નિલેશભાઈ શાંતિલાલ સંઘવી<br>" +
-          "અ.સૌ. ડ્રીમલ - વૈભવ હિરેનભાઈ સંઘવી<br>" +
-          "અ.સૌ. ડૉ. પૂજા - યશ નિલેશભાઈ સંઘવી<br>" +
-          "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર",
+        familyName: "તેજસકુમાર સુબોધચંદ્ર શેઠ",
+        wide: true,
       },
       {
-        familyName: "દર્શનાભિલાષી",
-        parents:
-          "અ.સૌ. બિંદિયાબેન - કિરીટકુમાર ચીમનલાલ દોશી<br>" +
-          "અ.સૌ. મિતિબેન - મલ્કેશકુમાર શાહ<br>" +
-          "અ.સૌ. નેહાબેન - ઉમંગકુમાર શાહ<br>" +
-          "અ.સૌ. સલોનીબેન - કુશલકુમાર મણિયાર<br>" +
-          "અ.સૌ. ચાર્મીબેન - ધ્રુવિનકુમાર સોલંકી",
+        familyName: "સ્નેહાધીન",
+        pairs: [
+          ["તેજસકુમાર સુબોધચંદ્ર શેઠ", "કુમારપાલ સુબોધચંદ્ર શેઠ"],
+          ["જેમીની તેજસકુમાર શેઠ", "આરતી કુમારપાલ શેઠ"],
+          ["બિશ્વા પ્રેયસ દેસાઈ", "દિશા મંદીપ શાહ"],
+          ["જીનાંશ તેજસકુમાર શેઠ", "વૈશલ કુમારપાલ શેઠ"],
+          ["હિરાલી જીનાંશ શેઠ", "આકાંક્ષા વૈશલ શેઠ"],
+        ],
+        closing: "તથા સમસ્ત શેઠ પરિવાર",
+        wide: true,
       },
       {
-        familyName: "ટહુકો",
-        parents:
-          "અવસર છે આનંદનો, પ્રસંગ છે મિલનનો,<br>આપ સૌ આવશો તો રંગ આવશે અમારા ઉત્સવનો,<br><br>" +
-          "અમારા કાકુ ના લગ્નમાં જરૂર જરૂરથી આવજો...<br><b>વ્હાલી નાનકડી - મિશ્કા</b><br><br>" +
-          "અમારા મામુ ના લગ્નમાં જરૂર જરૂરથી આવજો...<br><b>નમ્યા - જીનય - શાશ્વત - શ્લોકા</b>",
+        familyName: "નાનકડા દિલનો ટહુકો",
+        voices: [
+          {
+            speaker: "હિરાંશી અને અવિકા કહે…",
+            verse:
+              "ફિયાના લગ્નમાં પહેરીશું અમે ચણિયાચોળી,<br>" +
+              "મનન ફુઆ, તમને આવકારે અમારી ટોળી.<br>" +
+              "ફિયાને મળવા આવીએ ત્યારે સમય અમારો રાખજો,<br>" +
+              "અમારી નાની નાની વાતો હસતાં હસતાં સાંભળજો.",
+          },
+          {
+            speaker: "પ્રિશા, વીર, શનવ અને સંભવ કહે…",
+            verse:
+              "માસીના લગ્ને નાચવાની કરી લીધી છે તૈયારી,<br>" +
+              "મનન માસા, તમારી સાથે પણ પાકી છે યારી.<br>" +
+              "માસીને મળવા આવીએ તો રમવા સાથે બેસજો,<br>" +
+              "અમારી મસ્તીમાં ભળીને તમે પણ બાળક બનજો.",
+          },
+        ],
+        closing: "અમારી ફિયા અને માસીના લગ્ને પધારજો સહપરિવાર.",
+        wide: true,
       },
       {
-        familyName: "નિવાસ સ્થાન",
+        familyName: "દીકરીના નવા સંસાર માટે",
         parents:
-          "એ-૨૦૧, શુકન - ૪,<br>પરિશ્રમ ટાવર સામે, અંકુર ચાર રસ્તા પાસે,<br>" +
-          "નારણપુરા, અમદાવાદ - ૩૮૦૦૧૩<br>" +
-          '<a href="tel:+919586580833">મો. ૯૫૮૬૫ ૮૦૮૩૩</a>',
+          "નાનાં પગલાંથી ઘર ગજાવતી અમારી રીત્વા,<br>" +
+          "હવે પોતાના ઘરમાં ખુશીઓ સજાવશે.<br>" +
+          "વિદાયે હાથ છૂટશે, લાગણીનો સાથ નહીં,<br>" +
+          "આ ઘર એની રાહ હંમેશા જોશે.",
+        closing: "જેમીની તેજસકુમાર શેઠ અને આરતી કુમારપાલ શેઠ",
+        wide: true,
+      },
+      {
+        familyName: "નિવાસસ્થાન",
+        parents:
+          "સાબરમતી, અમદાવાદ – ૩૮૦૦૦૫<br>" +
+          '<a href="tel:+919428101484">મો. ૯૪૨૮૧ ૦૧૪૮૪</a>',
+        wide: true,
       },
     ] as Family[],
   },
@@ -350,15 +376,17 @@ export const wedding = {
     eyebrow: "Venue",
     heading: "અવસરનું આંગણું",
     text: "",
-    name: "પીહુ બાગ બેન્કવેટ",
-    address: "ન્યુ સાયન્સ સિટી રોડ, સોલા, અમદાવાદ",
+    name: PIHU_BAUG.name,
+    address: PIHU_BAUG.address,
     buttonText: "Open in Google Maps",
-    mapsLink: "https://share.google/Liew9Ho2BmiCZbq0n",
+    mapsLink: PIHU_BAUG.mapsLink,
   },
 
   /* 9b. SEND BLESSINGS — opens WhatsApp with the guest's message typed out.
      whatsappNumber: country code first, digits only (91 = India).
-     Currently the number printed on the invitation card. */
+     It is empty until the family confirms who receives the messages; while it
+     is empty the form is shown and checked, but nothing is sent anywhere.
+     (The residence number is for calls only — don't reuse it here.) */
   blessings: {
     enabled: true,
     backgroundImage: "",
@@ -366,20 +394,23 @@ export const wedding = {
     backgroundArt: "lights",
     eyebrow: "",
     heading: "Send Your Blessings",
-    text: "Write a note for the newlyweds.",
+    text: "Write a note for Ritva and Manan.",
     placeholder: "Type your blessing…",
     buttonText: "Send Blessing",
-    whatsappNumber: "919426010165",
-    messagePrefix: "Blessings for Manan & Ritva —",
+    whatsappNumber: "",
+    messagePrefix: "Blessings for Ritva & Manan —",
+    maxLength: 900,
     emptyWarning: "Please write a message first.",
+    tooLongWarning: "Please keep your message within 900 characters.",
+    /* shown instead of sending while whatsappNumber is empty */
+    unavailableNotice: "Sending is not available yet.",
   },
 
   /* 10. FOOTER */
   footer: {
     backgroundImage: "/assets/images/background.jpg",
-    closingLine:
-      "શ્રી મીનાક્ષીબેન શાંતિલાલ સંઘવી પરિવાર<br>આપનું હાર્દિક સ્વાગત કરે છે.",
-    signOff: "No flowers, no gifts<br>only blessings",
+    closingLine: "શેઠ પરિવાર આપનું હાર્દિક સ્વાગત કરે છે.",
+    signOff: "No cards, no gifts, only blessings.",
     showLogo: true,
   },
 

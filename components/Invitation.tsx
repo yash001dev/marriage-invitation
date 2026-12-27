@@ -207,9 +207,9 @@ export default function Invitation() {
           <Html className="gate__eyebrow" html={o.eyebrow} />
           <Html className="gate__sub" html={o.subLine} />
           <h1 className="gate__names">
-            <Html as="span" className="nm" html={c.groomName} />{" "}
+            <Html as="span" className="nm" html={c.brideName} />{" "}
             <Html as="span" className="amp" html={c.separator || "&"} />{" "}
-            <Html as="span" className="nm" html={c.brideName} />
+            <Html as="span" className="nm" html={c.groomName} />
           </h1>
           <Rule reveal={false} />
           <Html className="gate__date" html={o.dateLine} />

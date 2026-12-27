@@ -5,9 +5,10 @@ import "./globals.css";
 
 const { couple, theme, share } = wedding;
 
-/* the live address: from the config, else NEXT_PUBLIC_SITE_URL. When both are
-   empty, Next.js falls back to Vercel's production address on its own. */
-const siteUrl = share.siteUrl || process.env.NEXT_PUBLIC_SITE_URL || "";
+/* the confirmed public address, from the config only. While it is empty no
+   canonical link, og:url or preview image is written: Next.js would otherwise
+   fill in a localhost or private preview address. */
+const siteUrl = share.siteUrl;
 
 const shareImage = {
   url: share.image,
@@ -17,11 +18,12 @@ const shareImage = {
   type: "image/jpeg",
 };
 
+const shareImages = siteUrl ? { images: [shareImage] } : {};
+
 export const metadata: Metadata = {
-  // the page's own link is only written once the live address is known
   ...(siteUrl ? { metadataBase: new URL(siteUrl), alternates: { canonical: "/" } } : {}),
   title: couple.browserTitle,
-  description: share.description || couple.description,
+  description: share.description,
   openGraph: {
     type: "website",
     ...(siteUrl ? { url: "/" } : {}),
@@ -29,13 +31,13 @@ export const metadata: Metadata = {
     siteName: share.siteName,
     title: share.title,
     description: share.description,
-    images: [shareImage],
+    ...shareImages,
   },
   twitter: {
-    card: "summary_large_image",
+    card: siteUrl ? "summary_large_image" : "summary",
     title: share.title,
     description: share.description,
-    images: [shareImage],
+    ...shareImages,
   },
 };
 
