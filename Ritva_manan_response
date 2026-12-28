@@ -1,0 +1,357 @@
+# Ritva Weds Manan · Claude master prompt
+
+**For Manan** — Attach this file to the Claude conversation or workspace that has the editable invitation and its assets. Send this one line.
+
+> Run Prompts 1–3 on a separate Sheth family copy. Return the corrected private preview and audit report. Leave the original site untouched and do not publish.
+
+For a later review, say “Run Prompt 2 only on the existing Sheth preview.” To apply review findings, say “Run Prompt 3 on that same preview and recheck it.” All three prompts use the exact text below. No separate wedding brief is needed.
+
+## Prompt 1 — Implement the Sheth family invitation
+
+Claude, use Manan’s editable invitation as the template and implement the changes in a separate Sheth family copy. Read the whole file before editing. Deliver the working invitation, then run Prompts 2 and 3 unless Manan selected a single prompt.
+
+### 1. Protect the original and preserve the design
+
+- Treat `https://sanghavi-family-invitation.vercel.app/` as the original Sanghavi invitation. Leave its code, production link, deployment settings, guest data and form destination untouched.
+- Inspect the available project, its content files, assets, styles, event data, forms and metadata. Create a separate editable copy named `ritva-manan-sheth` or reuse the existing Sheth copy on repeat runs. In an artifact editor, create a separate artifact. In a code workspace, use an isolated project copy or local worktree. Keep all edits inside that copy. Do not push, deploy, publish or send messages.
+- If only the public link is available, ask for the editable project or source export with its assets. If the source is readable but you cannot create a copy, return the edited files or a patch separately. Never overwrite the original or invent a replacement design.
+- Preserve the original visual style, colours, typefaces, spacing, artwork, logo lettering, `#ManનીRit`, opening doors, audio and mute control, falling petals, scratch interaction, card transitions, gallery and responsive layout. Retain the three original couple photos and their own captions. Use only existing invitation media. Ignore unrelated uploads.
+- Replace content in the existing components. Apply small layout fixes only where the copy needs space. Reuse the same event data for fronts, details, maps and any calendar controls. Running this again must update the same content without duplicating sections, handlers or event cards.
+- Use the Gujarati and English guest text exactly as supplied. Preserve spelling, punctuation, paragraph breaks, numerals and honorifics. Keep the Gujarati as selectable Unicode text. Instructions, table headers, italicised artwork notes, verification findings and WhatsApp drafts are private working material. Never display them as invitation copy.
+
+### 2. Cover, welcome and date reveal
+
+On the closed doors, display the following lines in this order.
+
+```text
+॥ શ્રી જૈન વિવાહ સંસ્કાર ॥
+આત્મીય સ્નેહી સ્વજનશ્રી,
+ચિ.સૌ.કાં. રીત્વા ♥ ચિ. મનન
+```
+
+Keep `OPEN INVITATION`, `Best experienced with sound on` and the original hashtag. Keep each honorific with its name. Allow the couple line to break at the heart on a narrow screen.
+
+After the doors open, replace the previous invocations and Sanghavi welcome with this block.
+
+```text
+॥ શ્રી આશાપૂરણ પાર્શ્વનાથાય નમઃ ॥
+॥ શ્રી ગણેશાય નમઃ ॥
+॥ શ્રી ચિંતામણિ પાર્શ્વનાથાય નમઃ ॥
+
+સ્નેહના સંગાથે
+શેઠ પરિવાર આપનું હાર્દિક સ્વાગત કરે છે.
+ચિ.સૌ.કાં. રીત્વા ♥ ચિ. મનન
+```
+
+Retain the existing **Save the Date** scratch prompt and animation. Tapping or pressing Enter or Space on an accessible reveal control must also uncover the same date.
+
+```text
+॥ મંગલ દિન ॥
+મંગળવાર, ૨૬ જાન્યુઆરી ૨૦૨૭
+સંવત ૨૦૮૩, પોષ વદ ૫
+```
+
+### 3. Couple profiles and family welcome
+
+Replace the groom-first introduction.
+
+```text
+શ્રી જૈન વિવાહ સંસ્કાર
+
+અમારી લાડકી ચિ.સૌ.કાં. રીત્વાના જૈન વિવાહ સંસ્કાર
+ચિ. મનન સાથે નિર્ધાર્યા છે.
+```
+
+Place Ritva first and Manan second in reading order. Keep all the correct family relationships when moving the profiles. Do not globally replace the Sanghavi surname.
+
+**First profile**
+
+```text
+ચિ.સૌ.કાં. રીત્વા
+શ્રીમતી જેમીનીબેન તથા
+શ્રી તેજસકુમાર સુબોધચંદ્ર શેઠની સુપુત્રી
+ખેડા નિવાસી, હાલ અમદાવાદ
+```
+
+**Second profile**
+
+```text
+ચિ. મનન
+શ્રીમતી અસ્મિતાબેન તથા
+શ્રી હિરેનભાઈ શાંતિલાલ સંઘવીના સુપુત્ર
+દેવગામ (અમરેલી) નિવાસી, હાલ અમદાવાદ
+```
+
+**Place this welcome directly below the profiles.**
+
+```text
+મનન, હવે તમે પણ અમારા…
+રીત્વાને મળ્યો જીવનસાથી, અમને મળ્યો દીકરો.
+આ ઘરની ખુશીઓમાં હવે તમારું હાસ્ય પણ ભળ્યું.
+```
+
+### 4. Event cards and pop-ups
+
+Keep `શુભ લગ્નોત્સવ` and `મંગલ મુહૂર્ત`. Show exactly two cards in chronological order. On each, keep `VIEW DETAILS`, `BACK` and `OPEN IN GOOGLE MAPS`. Preserve the same flip or pop-up interaction. Keep every line and control reachable on a small screen.
+
+Remove the separate 8 PM શામ શાનદાર card and the entire 25 January રૂડા માંડવા રોપાશે function, including the home lunch, Naranpura address and map. Remove the groom’s 8:30 AM જાન પ્રસ્થાન. Exclude Mehendi, reception and separate night shows. Remove obsolete entries from card navigation, counts, hidden details, share data and any calendar links in the Sheth version.
+
+Use local Ahmedabad dates and times in `Asia/Kolkata`. Keep any existing wedding date display on Tuesday, 26 January 2027. Do not invent end times or add a countdown.
+
+#### Card 1 · Carnival · Sunday, 24 January 2027
+
+**Front**
+
+```text
+રીત્વા–મનનનો રંગોત્સવ
+રવિવાર, ૨૪ જાન્યુઆરી ૨૦૨૭
+સવારે ૯:૩૦ વાગ્યાથી
+The Green Desert Garden Restaurant
+ઓગણજ, અમદાવાદ
+```
+
+**VIEW DETAILS** — Use this introduction followed by the five programme rows in order.
+
+```text
+લગ્નની ભેટમાં અમને તમારો એક આખો રવિવાર આપશો ને?
+સવારે મન મૂકીને નાચવાનું, બપોરે અમને પીઠી ચોળવાની…
+ફૂલોની હોળી પણ રમવાની, એટલે તૈયાર થઈને આવજો હોં!
+સાંજે રાગ અને રાસમાં સાથે મળીને ‘Once More!’ની બૂમો પાડવાની!
+```
+
+| Programme label or artwork | Time shown |
+|---|---|
+| નૃત્ય અને ઉજવણી | સવારે ૯:૩૦ વાગ્યાથી |
+| સ્નેહભોજન | બપોરે ૧૨:૦૦ વાગ્યે |
+| પીઠી | બપોરે |
+| *Platter icon only* | સાંજે ૪:૦૦થી ૬:૦૦ વાગ્યા સુધી |
+| રાગ અને રાસ | સાંજે |
+
+The fourth row has only a serving platter symbol beside the visible time. Reuse the platter artwork if available, otherwise use a matching small outline icon with an accessible name. Omit visible words such as “Snacks”, “Refreshments” and “અલ્પાહાર”. The 4–6 PM time belongs only to that symbol. Keep Raag & Raas in the evening without a fixed start or end time. Keep Phoolon Ki Holi in the introduction without assigning a time. Omit the 24 January lunar date pending confirmation.
+
+**Carnival map** — Use `https://share.google/8CBi2zIUtQondA2DK` for The Green Desert Garden Restaurant. Replace the old “Party Plot” venue wording everywhere it appears in the Sheth copy.
+
+#### Card 2 · Jain wedding · Tuesday, 26 January 2027
+
+**Front**
+
+```text
+શ્રી જૈન વિવાહ સંસ્કાર
+મંગળવાર, ૨૬ જાન્યુઆરી ૨૦૨૭
+સવારે ૧૦:૦૦ વાગ્યે
+પીહુ બાગ, ન્યૂ સાયન્સ સિટી રોડ, સોલા, અમદાવાદ – ૩૮૦૦૬૦
+```
+
+**VIEW DETAILS** — Open with the following line, then display exactly these three ceremony rows.
+
+```text
+વિધિમાં જોડાશે હાથ, જીવનભર રહેશે સાથ.
+```
+
+| Ceremony | Time shown |
+|---|---|
+| જાનનું આગમન | સવારે ૧૦:૦૦ વાગ્યે |
+| હસ્તમેળાપ | બપોરે ૧૨:૩૯ વાગ્યે |
+| વિદાય | બપોરે ૩:૩૦ વાગ્યે |
+
+The 10 AM row is the arrival of the jaan. Remove any duplicate વરતોરણ row. Use હસ્તમેળાપ in place of પાણિગ્રહણ સંસ્કાર. Omit the unconfirmed wedding lunch. Keep Carnival lunch intact.
+
+Show this request directly below the wedding programme without another tap.
+
+```text
+સવિનય વિનંતી
+અંતરાયની અવસ્થામાં બહેનો જૈન ધાર્મિક વિધિમાં પ્રત્યક્ષ ભાગ લેવાનું ટાળે.
+```
+
+In the same wedding details, include the Mangalacharan, invitation and verse in the following order. Let the panel grow or scroll vertically if needed.
+
+```text
+મંગલં ભગવાન્ વીરો, મંગલં ગૌતમપ્રભુઃ ।
+મંગલં સ્થૂલિભદ્રાદ્યાઃ, જૈનધર્મોઽસ્તુ મંગલમ્ ॥
+
+જિનશાસનની પાવન છાંયે યોજાનારા આ શુભ વિવાહમાં
+નવદંપતીને આશીર્વાદ આપવા પધારજો.
+
+કંકુના અક્ષરે લખાય બે હૈયાંની પ્રીત,
+મંગલ સ્વરોમાં ગુંજે જીવનભરના સંગાથનું ગીત,
+જિનવાણીના અજવાળે શરૂ થાય સહજીવનની રાહ.
+સ્નેહને મળે સંસ્કાર, અને સાથને ધર્મનો આધાર…
+એ જૈન વિવાહ.
+```
+
+**Wedding map** — Use `https://share.google/Liew9Ho2BmiCZbq0n` for Pihu Baug. Repeat the wedding address and this same link in the existing `અવસરનું આંગણું` section. Never link the residence to either event.
+
+### 5. Sheth family, children and contact details
+
+In **OUR FAMILY / WITH LOVE**, replace the old host list, દર્શનાભિલાષી names and કાકુ / મામુ verses. Keep Manan’s parents in his profile.
+
+```text
+આપનું આગમન અમારા આનંદમાં અભિવૃદ્ધિ કરશે.
+॥ નિમંત્રક ॥
+તેજસકુમાર સુબોધચંદ્ર શેઠ
+```
+
+Under **સ્નેહાધીન**, keep these five pairs in the supplied order. Use the existing two columns where they fit. On narrow screens, stack each pair together in the same reading order. Let long names wrap naturally.
+
+| Left column | Right column |
+|---|---|
+| તેજસકુમાર સુબોધચંદ્ર શેઠ | કુમારપાલ સુબોધચંદ્ર શેઠ |
+| જેમીની તેજસકુમાર શેઠ | આરતી કુમારપાલ શેઠ |
+| બિશ્વા પ્રેયસ દેસાઈ | દિશા મંદીપ શાહ |
+| જીનાંશ તેજસકુમાર શેઠ | વૈશલ કુમારપાલ શેઠ |
+| હિરાલી જીનાંશ શેઠ | આકાંક્ષા વૈશલ શેઠ |
+
+Centre `તથા સમસ્ત શેઠ પરિવાર` under the list.
+
+**Children’s invitation** — Keep both speaker groups, both verses and the shared closing line.
+
+```text
+નાનકડા દિલનો ટહુકો
+
+હિરાંશી અને અવિકા કહે…
+ફિયાના લગ્નમાં પહેરીશું અમે ચણિયાચોળી,
+મનન ફુઆ, તમને આવકારે અમારી ટોળી.
+ફિયાને મળવા આવીએ ત્યારે સમય અમારો રાખજો,
+અમારી નાની નાની વાતો હસતાં હસતાં સાંભળજો.
+
+પ્રિશા, વીર, શનવ અને સંભવ કહે…
+માસીના લગ્ને નાચવાની કરી લીધી છે તૈયારી,
+મનન માસા, તમારી સાથે પણ પાકી છે યારી.
+માસીને મળવા આવીએ તો રમવા સાથે બેસજો,
+અમારી મસ્તીમાં ભળીને તમે પણ બાળક બનજો.
+
+અમારી ફિયા અને માસીના લગ્ને પધારજો સહપરિવાર.
+```
+
+**Farewell** — Place this after the children’s invitation, including the signature.
+
+```text
+દીકરીના નવા સંસાર માટે
+નાનાં પગલાંથી ઘર ગજાવતી અમારી રીત્વા,
+હવે પોતાના ઘરમાં ખુશીઓ સજાવશે.
+વિદાયે હાથ છૂટશે, લાગણીનો સાથ નહીં,
+આ ઘર એની રાહ હંમેશા જોશે.
+
+જેમીની તેજસકુમાર શેઠ અને આરતી કુમારપાલ શેઠ
+```
+
+**Residence and contact** — Replace the old address and phone link.
+
+```text
+નિવાસસ્થાન
+સાબરમતી, અમદાવાદ – ૩૮૦૦૦૫
+મો. ૯૪૨૮૧ ૦૧૪૮૪
+```
+
+Use `tel:+919428101484` for tap-to-call. Remove the groom’s former contact and home map from this version. The number is for calls only.
+
+### 6. Blessings and footer
+
+Retain the heading `Send Your Blessings`, placeholder `Type your blessing…`, button `SEND BLESSING` and 900-character limit. Set the helper text to `Write a note for Ritva and Manan.` Keep the form appearance and petal effect.
+
+Keep delivery disabled in the preview until the family confirms the recipient and authorises testing. Do not forward messages to the original form, infer a destination from the phone number, copy private data, send test submissions or simulate a successful delivery. Allow local validation against a mock. List any missing destination privately in the review.
+
+Use these closing lines in the existing footer. The fourth line replaces the “No flowers” button text. Retain that button’s petal action and show the phrase only once.
+
+```text
+ચિ.સૌ.કાં. રીત્વા ♥ ચિ. મનન
+મંગળવાર, ૨૬ જાન્યુઆરી ૨૦૨૭
+શેઠ પરિવાર આપનું હાર્દિક સ્વાગત કરે છે.
+No cards, no gifts, only blessings.
+#ManનીRit
+```
+
+### 7. Browser title, link preview and sharing
+
+| Field | Exact value |
+|---|---|
+| Browser and share title | ચિ.સૌ.કાં. રીત્વા ♥ ચિ. મનન — શ્રી જૈન વિવાહ સંસ્કાર |
+| English title | Ritva Weds Manan — An invitation from the Sheth family |
+| Preview description | અમારી લાડકી રીત્વા અને મનનના શુભ વિવાહ પ્રસંગે શેઠ પરિવારનું આપને ભાવભર્યું આમંત્રણ. ૨૪ જાન્યુઆરીએ રંગોત્સવ અને ૨૬ જાન્યુઆરીએ શુભ વિવાહ, અમદાવાદ. |
+| Logo alternative text | Ritva and Manan — #ManનીRit |
+
+Use the Gujarati title and description for the page, Open Graph and WhatsApp link preview. Use the English title only where the template already supports English. Use the existing logo and couple photo for preview artwork. If the artwork has a separate name overlay, put Ritva first without changing the logo.
+
+Use one configurable, confirmed Sheth URL for the canonical link, `og:url` and existing share controls. Use an absolute Sheth preview image URL when configured. Where supported, put preview metadata in the initial HTML. Until the Sheth URL is supplied, keep public URL fields unset and guest sharing inactive. Never substitute the groom’s URL, a local or private preview link, a guessed address or a literal placeholder.
+
+### 8. Private WhatsApp drafts for Manan
+
+Keep these as two separate copyable alternatives in the handoff, outside the visible website. If the site already supports sharing a message, use only the selected language. Default to Gujarati when the template has no language selector. When the new guest URL is confirmed, put it on its own first line above the chosen draft, followed by a blank line. Preserve both Maps links and line breaks. Never send anything.
+
+**Gujarati**
+
+```text
+॥ શ્રી આશાપૂરણ પાર્શ્વનાથાય નમઃ ॥
+
+સ્નેહી સ્વજન,
+નાનાં પગલાંથી અમારું ઘર ગજાવતી રીત્વા હવે મનન સાથે પોતાના નવા સંસારની શરૂઆત કરી રહી છે. આ ખુશીની ઘડીએ આપ સહપરિવાર પધારી બંનેને આશીર્વાદ આપશો.
+
+ચિ.સૌ.કાં. રીત્વા ♥ ચિ. મનન
+
+રવિવાર, ૨૪ જાન્યુઆરી ૨૦૨૭ — રંગોત્સવ
+સવારે ૯:૩૦થી ઉજવણી શરૂ થશે. નૃત્ય, પીઠી, ફૂલોની હોળી અને સાંજે રાગ અને રાસ.
+The Green Desert Garden Restaurant, ઓગણજ, અમદાવાદ
+https://share.google/8CBi2zIUtQondA2DK
+
+મંગળવાર, ૨૬ જાન્યુઆરી ૨૦૨૭ — શુભ વિવાહ
+જાનનું આગમન સવારે ૧૦:૦૦ વાગ્યે, હસ્તમેળાપ બપોરે ૧૨:૩૯ વાગ્યે
+અને વિદાય બપોરે ૩:૩૦ વાગ્યે.
+પીહુ બાગ, ન્યૂ સાયન્સ સિટી રોડ, સોલા, અમદાવાદ
+https://share.google/Liew9Ho2BmiCZbq0n
+
+ભેટ કે કાર્ડને બદલે માત્ર આપના આશીર્વાદ લાવશો.
+તેજસકુમાર સુબોધચંદ્ર શેઠ તથા સમસ્ત શેઠ પરિવાર
+#ManનીRit
+```
+
+**English**
+
+```text
+Ritva ♥ Manan
+
+We remember the sound of Ritva’s little footsteps filling our home. As she and Manan start their life together, please join us with your family and bless them both.
+
+Sunday, 24 January 2027 — Carnival from 9:30 AM
+Dance, Haldi, Phoolon Ki Holi and an evening of Raag & Raas.
+The Green Desert Garden Restaurant, Ognaj, Ahmedabad
+https://share.google/8CBi2zIUtQondA2DK
+
+Tuesday, 26 January 2027 — Jain wedding
+Jaan arrival at 10 AM, Hastmelap at 12:39 PM and Vidai at 3:30 PM.
+Pihu Baug, New Science City Road, Sola, Ahmedabad
+https://share.google/Liew9Ho2BmiCZbq0n
+
+No cards, no gifts, only blessings.
+Tejaskumar Subodhchandra Sheth and the Sheth family
+#ManનીRit
+```
+
+## Prompt 2 — Audit the Sheth preview
+
+Review the actual edited copy against Prompt 1. In audit-only mode, make no edits. Use the available project scripts and preview tools. For each check, report **Pass**, **Fail** or **Untested**, with a short observation. Separate code inspection from browser testing. Do not mark a check passed solely because it is listed here.
+
+| Check | What to verify |
+|---|---|
+| Isolation | Identify the separate Sheth copy. Inspect the changed files and ensure the original invitation and production settings are untouched. |
+| Opening and profiles | Confirm Ritva appears first on the cover, after opening, in profiles, footer and shared title. Check the exact logo, hashtag, three photos, captions, prayers, parents and hometowns. |
+| Programme | Count two cards and two working detail views. Verify 24 January at 9:30 AM, noon lunch, afternoon પીઠી, platter-only 4–6 PM and untimed evening Raag & Raas. Verify 26 January at 10 AM, 12:39 PM and 3:30 PM. Check all Gujarati dates and digits against the supplied rows. |
+| Removed content | Search rendered content, hidden panels, source data and share metadata for stale host details, the separate concert, 25 January, the home map, departure, duplicate rituals and wedding lunch. Preserve Manan’s surname in his profile. |
+| Family and Gujarati | Compare each on-page text block with rendered text, ignoring layout whitespace only. Check all ten names, six children in two groups, invitation, welcome, signature, observance request and farewell. Verify કુમારપાલ in three name cells and once in the signature. Check for missing glyphs, broken vowel marks and clipped lines. |
+| Interactions | Exercise opening, audio on/off, scratch and tap reveal, gallery, both cards, Back, reopening, scrolling, keyboard focus and footer petals. Verify closing a detail returns the user to its card. |
+| Layout | Inspect widths of 320, 390, 768 and 1440 pixels if available. Check line breaks, card heights, family columns, scrolling, touch targets and horizontal overflow. Check for missing assets and runtime errors. |
+| Links | Compare exact map targets. When browsing is available, check that each button opens the correct venue and the repeated venue button opens Pihu Baug. Check Directions on a phone if available. Inspect the call link without placing a call. |
+| Blessings and sharing | Check blank input and 900 versus 901 characters with a local mock. Confirm no real submissions occur. Inspect page title, description, image and share configuration. Verify both draft messages, both venue links and the absence of a fallback to the Sanghavi URL. |
+
+## Prompt 3 — Correct failures and return the preview
+
+Work only on the same Sheth copy. Use the latest audit or run Prompt 2 if there is no audit. Fix each reproducible issue with the smallest change that preserves the design and supplied wording. Rebuild as appropriate, rerun failed checks, then repeat the two-card and original-site checks. In a repeat run, keep any later changes explicitly confirmed by the family. Never invent fixes for missing facts.
+
+Return the editable result with a private preview if available. If previewing is unavailable, give the actual local preview command or explain how to open the edited artifact. Include a brief list of files or sections changed, what you tested, what you fixed and anything still untested. Include mobile and desktop screenshots if the workspace can capture them. Do not claim the invitation is live.
+
+**Keep these review points private.** They do not prevent making a preview.
+
+- Use કુમારપાલ with લ in the four specified places. The printed card uses કુમારપાળ with ળ. Confirm that choice and the supplied prayer wording with the family before publication.
+- Leave the Carnival tithi and wedding lunch off unless the family confirms them. Retain the wedding tithi and Carnival lunch exactly as supplied.
+- Confirm the new Sheth guest URL, blessings destination and permission for a delivery test separately. Report any remaining configuration needed for sharing.
+
+Stop after the private handoff. Publishing is a separate decision.
