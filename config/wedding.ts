@@ -417,9 +417,9 @@ export const wedding = {
   /* 11. BACKGROUND MUSIC — startAt skips the first seconds, and loops return there */
   music: {
     enabled: true,
-    src: "/assets/music/background-music.mp3",
+    src: "/assets/music/ullam-paadum.mp3",
     volume: 0.35,
-    startAt: 15,
+    startAt: 0, // short clip: play all of it, then repeat
   },
 
   /* 12. LOOK & FEEL */

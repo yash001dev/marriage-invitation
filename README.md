@@ -29,7 +29,7 @@ Everything — names, dates, events, venue, colours, music, media paths — live
 | Couple photos | `public/assets/images/couple/*.jpg` |
 | Event cards (page / full-size) | `public/assets/images/events/*.jpg`, `.../originals/*.png` |
 | Intro + hero videos | `public/assets/videos/intro.mp4`, `hero-background.mp4` |
-| Music | `public/assets/music/background-music.mp3` |
+| Music | `public/assets/music/ullam-paadum.mp3` |
 
 Set your WhatsApp number in `blessings.whatsappNumber` (country code first,
 e.g. `919812345678`) — it's a placeholder until you do.
