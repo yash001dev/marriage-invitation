@@ -67,7 +67,7 @@ export type Family = {
 };
 
 /* names that must never be split from their honorific at a line end */
-const RITVA = '<span class="nb">ચિ.સૌ.કાં. રીત્વા</span>';
+const RITVA = '<span class="nb">ચિ. રીત્વા</span>';
 const MANAN = '<span class="nb">ચિ. મનન</span>';
 
 /* used by the wedding card AND the venue section */
@@ -79,7 +79,7 @@ const PIHU_BAUG = {
 
 const WEDDING_DATE = "મંગળવાર, ૨૬ જાન્યુઆરી ૨૦૨૭";
 
-const PAGE_TITLE = "ચિ.સૌ.કાં. રીત્વા ♥ ચિ. મનન — શ્રી જૈન વિવાહ સંસ્કાર";
+const PAGE_TITLE = "ચિ. રીત્વા ♥ ચિ. મનન — શ્રી જૈન વિવાહ સંસ્કાર";
 
 export const wedding = {
   /* 1. THE BASICS */
@@ -180,7 +180,7 @@ export const wedding = {
     eyebrow: "",
     heading: "શ્રી જૈન વિવાહ સંસ્કાર",
     text:
-      'અમારી લાડકી <span class="nb">ચિ.સૌ.કાં. રીત્વાના</span> જૈન વિવાહ સંસ્કાર<br>' +
+      'અમારી લાડકી <span class="nb">ચિ. રીત્વાના</span> જૈન વિવાહ સંસ્કાર<br>' +
       `${MANAN} સાથે નિર્ધાર્યા છે.`,
     photos: [
       {
